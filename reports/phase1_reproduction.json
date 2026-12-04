@@ -1,0 +1,79 @@
+{
+  "verification_version": "1.0.0",
+  "purpose": "read-only Phase 1 reproduction; no fitting, calibration, threshold tuning, or model selection",
+  "source_counts": {
+    "train": 42835,
+    "dev": 10200,
+    "test": 13039
+  },
+  "filtered_records": 61493,
+  "split_counts": {
+    "train": 38772,
+    "test": 12362,
+    "calibration": 4541,
+    "validation": 4538,
+    "excluded": 1280
+  },
+  "included_partitioned_records": 60213,
+  "mapping_pairs": 505,
+  "model_artifact_sha256": "c31a8bdb2f771a15816447987650ab6e8531a149b7189f932d77a4589582f9fd",
+  "split_manifest_sha256": "76885d96f6b7488cf41d21d8d25c9a52b247caed024da8fa7fece5cd736c3636",
+  "metric_checks": {
+    "micro_f1": {
+      "stored": 0.7221091936140166,
+      "reproduced": 0.7221091936140166,
+      "absolute_difference": 0.0,
+      "matches": true
+    },
+    "macro_f1": {
+      "stored": 0.6578053610789509,
+      "reproduced": 0.6578053610789509,
+      "absolute_difference": 0.0,
+      "matches": true
+    },
+    "micro_precision": {
+      "stored": 0.7425301501353679,
+      "reproduced": 0.7425301501353679,
+      "absolute_difference": 0.0,
+      "matches": true
+    },
+    "micro_recall": {
+      "stored": 0.7027814014163251,
+      "reproduced": 0.7027814014163251,
+      "absolute_difference": 0.0,
+      "matches": true
+    },
+    "hamming_loss": {
+      "stored": 0.03756673677398479,
+      "reproduced": 0.03756673677398479,
+      "absolute_difference": 0.0,
+      "matches": true
+    },
+    "exact_match_ratio": {
+      "stored": 0.2509302701828183,
+      "reproduced": 0.2509302701828183,
+      "absolute_difference": 0.0,
+      "matches": true
+    },
+    "micro_average_precision": {
+      "stored": 0.7607459647064371,
+      "reproduced": 0.7607459647064371,
+      "absolute_difference": 0.0,
+      "matches": true
+    }
+  },
+  "checks": {
+    "source_total_is_66074": true,
+    "filtered_total_is_61493": true,
+    "included_total_is_60213": true,
+    "test_count_is_12362": true,
+    "selected_ipc_labels_is_50": true,
+    "mapping_pairs_is_505": true,
+    "candidate_bns_provisions_is_49": true,
+    "all_mappings_unreviewed": true,
+    "manifest_hash_matches_experiment": true,
+    "artifact_hash_matches_experiment": true,
+    "all_metrics_reproduced": true
+  },
+  "passed": true
+}

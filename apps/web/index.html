@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LawGuard Research Console</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><p class="eyebrow">Evidence-grounded legal AI research</p><h1>LawGuard</h1></div>
+    <div class="status-row" id="system-status" aria-live="polite"><span class="pill neutral">Loading system status…</span></div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <nav aria-label="Workspace">
+        <button class="nav-button active" data-tab="analysis">Analysis workspace</button>
+        <button class="nav-button" data-tab="mapping">Mapping review</button>
+        <button class="nav-button" data-tab="annotation">Benchmark annotation</button>
+      </nav>
+      <section class="notice"><h2>Research use only</h2><p>This system does not provide legal advice. IPC predictions and BNS candidates require qualified human review.</p></section>
+      <section class="legend"><h2>Status key</h2><p><span class="dot blue"></span> IPC model prediction</p><p><span class="dot amber"></span> Candidate BNS mapping</p><p><span class="dot green"></span> Legally reviewed recommendation</p></section>
+    </aside>
+    <main>
+      <section class="tab-panel active" id="tab-analysis">
+        <div class="section-heading"><div><p class="eyebrow">Supervised inference</p><h2>Complaint narrative analysis</h2></div><span class="pill neutral">Raw narrative is not persisted</span></div>
+        <form id="analysis-form" class="card form-grid">
+          <label class="wide">Narrative<textarea id="narrative" required minlength="20" maxlength="100000" rows="10" placeholder="Enter a complaint or case narrative for research analysis…"></textarea></label>
+          <label>Event date <span class="optional">optional</span><input id="event-date" type="date"></label>
+          <div class="form-action"><button class="primary" type="submit">Run supervised analysis</button></div>
+        </form>
+        <div id="analysis-message" class="message" aria-live="polite"></div>
+        <div class="results-grid hidden" id="analysis-results">
+          <section class="card result-card ipc"><div class="card-title"><span class="dot blue"></span><h3>IPC model predictions</h3></div><div id="ipc-results"></div></section>
+          <section class="card result-card bns"><div class="card-title"><span class="dot amber"></span><h3>Candidate BNS mappings</h3></div><div id="bns-results"></div></section>
+          <section class="card result-card reviewed"><div class="card-title"><span class="dot green"></span><h3>Legally reviewed recommendations</h3></div><div id="reviewed-results"></div></section>
+          <section class="card result-card"><h3>Uncertainty and missing information</h3><div id="uncertainty-results"></div></section>
+        </div>
+      </section>
+      <section class="tab-panel" id="tab-mapping">
+        <div class="section-heading"><div><p class="eyebrow">Qualified human verification</p><h2>Statutory mapping review</h2></div></div>
+        <div class="gate-warning" id="reviewer-gate">The local qualified-reviewer registry is empty. Submissions will be rejected until an administrator registers a real qualified reviewer.</div>
+        <form id="mapping-form" class="card form-grid compact">
+          <label>Reviewer ID<input id="mapping-reviewer" required autocomplete="off"></label>
+          <label>IPC section<input id="mapping-ipc" required pattern="[0-9]+[A-Za-z]?"></label>
+          <label>BNS section<input id="mapping-bns" required pattern="[0-9]+[A-Za-z]?"></label>
+          <label>Status<select id="mapping-status"><option>in_review</option><option>needs_revision</option><option>rejected</option><option>legally_validated</option></select></label>
+          <label class="wide">Official evidence reference<input id="mapping-source" required type="url" placeholder="https://official-source.example/…"></label>
+          <label class="wide">Review notes<textarea id="mapping-notes" rows="4"></textarea></label>
+          <div class="form-action"><button class="primary" type="submit">Submit append-only review</button></div>
+        </form>
+        <div id="mapping-message" class="message" aria-live="polite"></div>
+        <section class="card"><h3>Official correspondence review queue</h3><p class="meta">Selecting a row fills the review form. It does not approve the mapping.</p><div id="mapping-queue" class="table-wrap"></div></section>
+        <section class="card"><h3>Recent mapping review events</h3><div id="mapping-history" class="table-wrap"></div></section>
+      </section>
+      <section class="tab-panel" id="tab-annotation">
+        <div class="section-heading"><div><p class="eyebrow">LawGuard-Bench candidates</p><h2>Annotation review queue</h2></div><span class="pill neutral" id="annotation-position">—</span></div>
+        <div class="annotation-controls"><button id="annotation-prev" class="secondary">Previous</button><button id="annotation-next" class="secondary">Next</button></div>
+        <article class="card narrative-card"><h3 id="annotation-id">Loading…</h3><p id="annotation-narrative"></p><div id="annotation-labels" class="tag-row"></div></article>
+        <form id="annotation-form" class="card form-grid compact">
+          <label>Reviewer ID<input id="annotation-reviewer" required autocomplete="off"></label>
+          <label>Status<select id="annotation-status"><option>in_review</option><option>needs_revision</option><option>rejected</option><option>reviewed</option></select></label>
+          <label class="wide">Statutory conditions <span class="optional">one per line</span><textarea id="annotation-conditions" rows="4"></textarea></label>
+          <label class="wide">Missing information <span class="optional">one per line</span><textarea id="annotation-missing" rows="3"></textarea></label>
+          <label class="wide">Clarification questions <span class="optional">one per line</span><textarea id="annotation-questions" rows="3"></textarea></label>
+          <label class="wide">Contradictions <span class="optional">one per line</span><textarea id="annotation-contradictions" rows="3"></textarea></label>
+          <label class="wide">Review notes<textarea id="annotation-notes" rows="4"></textarea></label>
+          <div class="form-action"><button class="primary" type="submit">Submit annotation review</button></div>
+        </form>
+        <div id="annotation-message" class="message" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

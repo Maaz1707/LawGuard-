@@ -1,0 +1,15 @@
+{
+  "registry_version": "2.0.0",
+  "selected_backend": "sklearn_tfidf",
+  "models": [
+    {
+      "model_id": "tfidf_logreg_phase1+platt_conformal_v1",
+      "backend": "sklearn_tfidf",
+      "target": "IPC",
+      "serving_status": "active",
+      "base_artifact": "artifacts/tfidf_logreg/model.joblib",
+      "calibration_artifact": "artifacts/tfidf_logreg_calibrated/calibration.joblib"
+    }
+  ],
+  "transformer_status": "no genuine transformer checkpoint is currently registered or selected"
+}

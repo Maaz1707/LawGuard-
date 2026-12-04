@@ -1,0 +1,29 @@
+{
+  "version": "0.1.0-candidates",
+  "target_total": 3000,
+  "targets": {
+    "standard": 1000,
+    "multi_label": 500,
+    "ambiguous": 300,
+    "incomplete": 300,
+    "counterfactual": 400,
+    "multilingual": 500
+  },
+  "genuine_unreviewed_source_candidates": 1522,
+  "candidate_selection": {
+    "single_label_standard_candidates": 1000,
+    "multi_label_candidates": 500,
+    "non_latin_script_candidates_needing_language_review": 22
+  },
+  "validated_ground_truth_examples": 0,
+  "synthetic_examples": 0,
+  "counterfactual_examples": 0,
+  "reviewer_approvals": 0,
+  "unfilled_targets": [
+    "ambiguous",
+    "incomplete",
+    "counterfactual",
+    "multilingual shortfall"
+  ],
+  "warning": "Candidate selection is not annotation. Empty condition/missing-information fields require qualified review."
+}

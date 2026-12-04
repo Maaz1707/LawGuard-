@@ -1,0 +1,25 @@
+name: verify
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e .[dev]
+      # Local-only datasets and model artefacts are deliberately not published.
+      # Full 51-test evidence is preserved in TEST_EXECUTION_REPORT.md; CI runs
+      # the source-only subset that is reproducible from a public checkout.
+      - run: >-
+          pytest -q
+          tests/test_mapping.py
+          tests/test_phase2_notebooks.py
+          tests/test_phase2_reviews.py
+          tests/test_phase3_intelligence.py
+          tests/test_preprocessing.py
+          tests/test_schemas.py
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: apps/web-next/package-lock.json }
+      - run: npm ci && npm run build
+        working-directory: apps/web-next

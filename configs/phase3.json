@@ -1,0 +1,24 @@
+{
+  "api_version": "3.0.0",
+  "knowledge_base_version": "lawguard-kb-2026.12.03",
+  "serving_model": "tfidf_logreg_phase1+platt_conformal_v1",
+  "database_url_env": "LAWGUARD_DATABASE_URL",
+  "local_database": "sqlite:///datasets/annotations/lawguard_phase3.sqlite",
+  "max_upload_bytes": 10485760,
+  "allowed_upload_types": [
+    "text/plain",
+    "application/pdf",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "image/png",
+    "image/jpeg",
+    "audio/wav",
+    "audio/mpeg"
+  ],
+  "request_timeout_seconds": 30,
+  "rate_limit_requests": 120,
+  "rate_limit_window_seconds": 60,
+  "retention_days": 90,
+  "bns_effective_date": "2024-07-01",
+  "supported_model_language": "en",
+  "supported_ingestion_languages": ["en", "hi", "mr", "hinglish"]
+}

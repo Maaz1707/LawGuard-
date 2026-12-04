@@ -1,0 +1,8 @@
+{
+  "name": "lawguard-local-review-console",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {
+    "dev": "python scripts/preview_server.py"
+  }
+}

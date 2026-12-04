@@ -1,0 +1,44 @@
+name: lawguard
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: lawguard
+      POSTGRES_USER: lawguard
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - lawguard_postgres:/var/lib/postgresql/data
+      - ./infrastructure/migrations/0001_initial.sql:/docker-entrypoint-initdb.d/0001_initial.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lawguard -d lawguard"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    environment:
+      LAWGUARD_ENV: production
+      LAWGUARD_SECRET_KEY: ${LAWGUARD_SECRET_KEY:?set LAWGUARD_SECRET_KEY}
+      LAWGUARD_DATABASE_URL: postgresql+psycopg://lawguard:${POSTGRES_PASSWORD}@postgres:5432/lawguard
+      LAWGUARD_ALLOW_BOOTSTRAP: ${LAWGUARD_ALLOW_BOOTSTRAP:-0}
+    depends_on:
+      postgres: { condition: service_healthy }
+    volumes:
+      - lawguard_uploads:/app/datasets/annotations/uploads
+    expose: ["3001"]
+    restart: unless-stopped
+  web:
+    build: ./apps/web-next
+    environment:
+      LAWGUARD_API_INTERNAL_URL: http://api:3001
+    depends_on:
+      api: { condition: service_healthy }
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+volumes:
+  lawguard_postgres:
+  lawguard_uploads:

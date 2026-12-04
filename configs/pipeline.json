@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "source_dir": "datasets/raw/lesicin_zenodo_6053791",
+  "interim_dir": "datasets/interim",
+  "processed_dir": "datasets/processed",
+  "reports_dir": "reports",
+  "mapping_path": "knowledge/mappings/ipc_bns_mapping.csv",
+  "min_label_train_count": 20,
+  "max_selected_labels": 50,
+  "near_duplicate_threshold": 0.9,
+  "tfidf_max_features": 40000,
+  "tfidf_ngram_max": 2,
+  "logistic_max_iter": 300,
+  "threshold_grid": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+}

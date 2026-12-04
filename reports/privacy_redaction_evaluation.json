@@ -1,0 +1,122 @@
+{
+  "evaluation_version": "1.0.0",
+  "fixture_type": "explicitly synthetic privacy evaluation fixtures",
+  "synthetic_cases": 12,
+  "entity_level": {
+    "true_positive": 9,
+    "false_positive": 0,
+    "false_negative": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "safe_text_preservation": {
+    "checks": 14,
+    "passes": 14,
+    "rate": 1.0
+  },
+  "case_results": [
+    {
+      "id": "syn-privacy-001",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "preservation_passed": true
+    },
+    {
+      "id": "syn-privacy-002",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "preservation_passed": true
+    },
+    {
+      "id": "syn-privacy-003",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "preservation_passed": true
+    },
+    {
+      "id": "syn-privacy-004",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "preservation_passed": true
+    },
+    {
+      "id": "syn-privacy-005",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "preservation_passed": true
+    },
+    {
+      "id": "syn-privacy-006",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "preservation_passed": true
+    },
+    {
+      "id": "syn-privacy-007",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "preservation_passed": true
+    },
+    {
+      "id": "syn-privacy-008",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "preservation_passed": true
+    },
+    {
+      "id": "syn-privacy-009",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "preservation_passed": true
+    },
+    {
+      "id": "syn-privacy-010",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "preservation_passed": true
+    },
+    {
+      "id": "syn-privacy-011",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "preservation_passed": true
+    },
+    {
+      "id": "syn-privacy-012",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "preservation_passed": true
+    }
+  ],
+  "local_aggregate_audit": {
+    "records_scanned": 61493,
+    "records_with_additional_findings": 34466,
+    "finding_counts": {
+      "PERSON_TITLE": 151145,
+      "RELATION_PERSON": 36408,
+      "ADDRESS_CONTEXT": 9861,
+      "BANK_ACCOUNT_CONTEXT": 116,
+      "VOTER_ID_LIKE": 11,
+      "PINCODE_CONTEXT": 8,
+      "PASSPORT_LIKE": 27
+    },
+    "narrative_or_identifier_samples_written": 0
+  },
+  "publication_gate": {
+    "status": "blocked",
+    "reason": "Rule-based redaction cannot establish complete anonymisation; qualified human privacy review and release approval remain required."
+  }
+}

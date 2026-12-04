@@ -1,0 +1,18 @@
+{
+  "dataset_type": "explicitly synthetic privacy evaluation fixtures",
+  "version": "1.0.0",
+  "cases": [
+    {"id": "syn-privacy-001", "text": "Email fake.person@example.org for the fictional file.", "entities": [{"type": "EMAIL", "text": "fake.person@example.org"}], "preserve": ["fictional file"]},
+    {"id": "syn-privacy-002", "text": "The synthetic mobile is +91 9876543210.", "entities": [{"type": "INDIAN_MOBILE", "text": "+91 9876543210"}], "preserve": ["synthetic mobile"]},
+    {"id": "syn-privacy-003", "text": "Fictional Aadhaar-like value 1234 5678 9012.", "entities": [{"type": "AADHAAR_LIKE", "text": "1234 5678 9012"}], "preserve": ["Fictional"]},
+    {"id": "syn-privacy-004", "text": "Synthetic PAN ABCDE1234F appears here.", "entities": [{"type": "PAN_LIKE", "text": "ABCDE1234F"}], "preserve": ["Synthetic PAN"]},
+    {"id": "syn-privacy-005", "text": "Mr. Fictional Kumar filed the sample.", "entities": [{"type": "PERSON_TITLE", "text": "Mr. Fictional Kumar"}], "preserve": ["filed the sample"]},
+    {"id": "syn-privacy-006", "text": "The witness is son of Example Lal.", "entities": [{"type": "RELATION_PERSON", "text": "son of Example Lal"}], "preserve": ["The witness"]},
+    {"id": "syn-privacy-007", "text": "The fictional party is residing at 12 Sample Road, Test Nagar", "entities": [{"type": "ADDRESS_CONTEXT", "text": "residing at 12 Sample Road, Test Nagar"}], "preserve": ["fictional party"]},
+    {"id": "syn-privacy-008", "text": "Use account number 123456789012 only as a synthetic fixture.", "entities": [{"type": "BANK_ACCOUNT_CONTEXT", "text": "account number 123456789012"}], "preserve": ["synthetic fixture"]},
+    {"id": "syn-privacy-009", "text": "The postal code 110001 is fictional.", "entities": [{"type": "PINCODE_CONTEXT", "text": "postal code 110001"}], "preserve": ["fictional"]},
+    {"id": "syn-privacy-010", "text": "Section 302 IPC and Section 34 IPC should remain.", "entities": [], "preserve": ["Section 302 IPC", "Section 34 IPC"]},
+    {"id": "syn-privacy-011", "text": "The amount was Rs. 500000 and the year was 2024.", "entities": [], "preserve": ["500000", "2024"]},
+    {"id": "syn-privacy-012", "text": "Already [REDACTED_EMAIL] content must remain stable.", "entities": [], "preserve": ["[REDACTED_EMAIL]"]}
+  ]
+}

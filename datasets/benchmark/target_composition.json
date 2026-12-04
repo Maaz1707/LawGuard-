@@ -1,0 +1,14 @@
+{
+  "benchmark_name": "LawGuard-Bench",
+  "target_version": "1.0.0",
+  "target_total": 3000,
+  "composition": {
+    "standard": 1000,
+    "multi_label": 500,
+    "ambiguous": 300,
+    "incomplete": 300,
+    "counterfactual": 400,
+    "multilingual": 500
+  },
+  "status": "target only; not completed or legally validated"
+}

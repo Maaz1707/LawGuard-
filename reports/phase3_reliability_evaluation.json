@@ -1,0 +1,780 @@
+{
+  "version": "3.0.0",
+  "generated_from_frozen_test": true,
+  "protocol": "reporting only; no fitting, tuning, threshold selection or model selection",
+  "target": "50-label IPC classification; not legal correctness",
+  "test_records": 12362,
+  "seed": 42,
+  "evidence_hashes": {
+    "split_manifest_sha256": "76885d96f6b7488cf41d21d8d25c9a52b247caed024da8fa7fece5cd736c3636",
+    "base_artifact_sha256": "c31a8bdb2f771a15816447987650ab6e8531a149b7189f932d77a4589582f9fd",
+    "calibration_artifact_sha256": "e44eccd9714bb1ec78f4c78eec070be4fc15739a3cd017e283a99ec301135bb5"
+  },
+  "global": {
+    "raw_brier": 0.045969224721444685,
+    "calibrated_brier": 0.027771788668584794,
+    "raw_ece": 0.0964516567230989,
+    "calibrated_ece": 0.0029945904177071654,
+    "macro_per_label_ece": 0.007307845255918017,
+    "calibration_sample_count": 618100
+  },
+  "bootstrap_confidence_intervals": {
+    "case_mean_brier": {
+      "estimate": 0.02777178866858479,
+      "lower_95": 0.0273744795126529,
+      "upper_95": 0.028207536836893404,
+      "bootstrap_samples": 300,
+      "seed": 42
+    },
+    "case_mean_absolute_probability_error": {
+      "estimate": 0.05424147774716564,
+      "lower_95": 0.0537078464094648,
+      "upper_95": 0.05483809417741225,
+      "bootstrap_samples": 300,
+      "seed": 42
+    }
+  },
+  "reliability_bins": [
+    {
+      "lower": 0.0,
+      "upper": 0.06666666666666667,
+      "count": 529405,
+      "mean_probability": 0.009697938353507575,
+      "observed_frequency": 0.009642900992623795
+    },
+    {
+      "lower": 0.06666666666666667,
+      "upper": 0.13333333333333333,
+      "count": 26655,
+      "mean_probability": 0.09389322869699566,
+      "observed_frequency": 0.09893078221722003
+    },
+    {
+      "lower": 0.13333333333333333,
+      "upper": 0.2,
+      "count": 11331,
+      "mean_probability": 0.16337238220705289,
+      "observed_frequency": 0.18047833377460065
+    },
+    {
+      "lower": 0.2,
+      "upper": 0.26666666666666666,
+      "count": 6610,
+      "mean_probability": 0.23110304509701587,
+      "observed_frequency": 0.2509833585476551
+    },
+    {
+      "lower": 0.26666666666666666,
+      "upper": 0.3333333333333333,
+      "count": 4521,
+      "mean_probability": 0.2986486209231193,
+      "observed_frequency": 0.3344392833443928
+    },
+    {
+      "lower": 0.3333333333333333,
+      "upper": 0.4,
+      "count": 3489,
+      "mean_probability": 0.36575517042884387,
+      "observed_frequency": 0.3940957294353683
+    },
+    {
+      "lower": 0.4,
+      "upper": 0.4666666666666667,
+      "count": 2917,
+      "mean_probability": 0.4317912971344343,
+      "observed_frequency": 0.47651696948920125
+    },
+    {
+      "lower": 0.4666666666666667,
+      "upper": 0.5333333333333333,
+      "count": 2534,
+      "mean_probability": 0.4989299582185658,
+      "observed_frequency": 0.5477505919494869
+    },
+    {
+      "lower": 0.5333333333333333,
+      "upper": 0.6,
+      "count": 2435,
+      "mean_probability": 0.5665034282265647,
+      "observed_frequency": 0.611088295687885
+    },
+    {
+      "lower": 0.6,
+      "upper": 0.6666666666666666,
+      "count": 2323,
+      "mean_probability": 0.6332092483995876,
+      "observed_frequency": 0.6827378390012915
+    },
+    {
+      "lower": 0.6666666666666666,
+      "upper": 0.7333333333333333,
+      "count": 2444,
+      "mean_probability": 0.7007423765864538,
+      "observed_frequency": 0.7217675941080196
+    },
+    {
+      "lower": 0.7333333333333333,
+      "upper": 0.8,
+      "count": 2658,
+      "mean_probability": 0.767937055916674,
+      "observed_frequency": 0.7787810383747178
+    },
+    {
+      "lower": 0.8,
+      "upper": 0.8666666666666667,
+      "count": 3389,
+      "mean_probability": 0.8349026776007035,
+      "observed_frequency": 0.830628503983476
+    },
+    {
+      "lower": 0.8666666666666667,
+      "upper": 0.9333333333333333,
+      "count": 4791,
+      "mean_probability": 0.9032282877968801,
+      "observed_frequency": 0.8858275934042997
+    },
+    {
+      "lower": 0.9333333333333333,
+      "upper": 1.0,
+      "count": 12598,
+      "mean_probability": 0.9760089626269792,
+      "observed_frequency": 0.9406254961104937
+    }
+  ],
+  "per_label": [
+    {
+      "label": "Section 34 in The Indian Penal Code",
+      "support": 3734,
+      "ece": 0.012821441572062846,
+      "brier": 0.09423331856274526,
+      "positive_mean_probability": 0.691459652126864,
+      "positive_calibration_gap": 0.308540347873136,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 302 in The Indian Penal Code",
+      "support": 3246,
+      "ece": 0.01530255579495522,
+      "brier": 0.054719359087024244,
+      "positive_mean_probability": 0.7836533926853928,
+      "positive_calibration_gap": 0.2163466073146072,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 506 in The Indian Penal Code",
+      "support": 2561,
+      "ece": 0.018073371675173425,
+      "brier": 0.0839680063616547,
+      "positive_mean_probability": 0.6063137401892419,
+      "positive_calibration_gap": 0.3936862598107581,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 323 in The Indian Penal Code",
+      "support": 2492,
+      "ece": 0.010668355325889285,
+      "brier": 0.06945636096003246,
+      "positive_mean_probability": 0.6644046455059452,
+      "positive_calibration_gap": 0.33559535449405475,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 307 in The Indian Penal Code",
+      "support": 2225,
+      "ece": 0.012279060793486793,
+      "brier": 0.05807782591989943,
+      "positive_mean_probability": 0.6824505708978699,
+      "positive_calibration_gap": 0.31754942910213013,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 147 in The Indian Penal Code",
+      "support": 1384,
+      "ece": 0.009356470012150642,
+      "brier": 0.04125588732075518,
+      "positive_mean_probability": 0.6154670102187227,
+      "positive_calibration_gap": 0.38453298978127726,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 148 in The Indian Penal Code",
+      "support": 1293,
+      "ece": 0.013049174260174478,
+      "brier": 0.03713369862176642,
+      "positive_mean_probability": 0.6140101451805374,
+      "positive_calibration_gap": 0.3859898548194626,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 120B in The Indian Penal Code",
+      "support": 1295,
+      "ece": 0.012136595908396611,
+      "brier": 0.04487433099294029,
+      "positive_mean_probability": 0.5487501254110596,
+      "positive_calibration_gap": 0.4512498745889404,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 420 in The Indian Penal Code",
+      "support": 1269,
+      "ece": 0.006396204339570517,
+      "brier": 0.03496718742246181,
+      "positive_mean_probability": 0.6385405327595008,
+      "positive_calibration_gap": 0.36145946724049915,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 498A in The Indian Penal Code",
+      "support": 1200,
+      "ece": 0.007092465906691592,
+      "brier": 0.026574104469697806,
+      "positive_mean_probability": 0.7293800822643616,
+      "positive_calibration_gap": 0.2706199177356384,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 149 in The Indian Penal Code",
+      "support": 1193,
+      "ece": 0.007465679156242358,
+      "brier": 0.03348430437650821,
+      "positive_mean_probability": 0.6603858453619451,
+      "positive_calibration_gap": 0.3396141546380549,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 376 in The Indian Penal Code",
+      "support": 1165,
+      "ece": 0.011280653569568378,
+      "brier": 0.03191891144693695,
+      "positive_mean_probability": 0.7195063675221803,
+      "positive_calibration_gap": 0.28049363247781967,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 324 in The Indian Penal Code",
+      "support": 1146,
+      "ece": 0.010660345252102531,
+      "brier": 0.03898102180419135,
+      "positive_mean_probability": 0.5839829317324732,
+      "positive_calibration_gap": 0.4160170682675268,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 341 in The Indian Penal Code",
+      "support": 1073,
+      "ece": 0.013280364335687043,
+      "brier": 0.03449174502649859,
+      "positive_mean_probability": 0.5986726947456976,
+      "positive_calibration_gap": 0.4013273052543024,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 304 in The Indian Penal Code",
+      "support": 987,
+      "ece": 0.011458017298794783,
+      "brier": 0.038302842476876986,
+      "positive_mean_probability": 0.4944119473208162,
+      "positive_calibration_gap": 0.5055880526791838,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 294 in The Indian Penal Code",
+      "support": 907,
+      "ece": 0.013277576512678238,
+      "brier": 0.028008972242676337,
+      "positive_mean_probability": 0.5754273900518535,
+      "positive_calibration_gap": 0.4245726099481465,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 325 in The Indian Penal Code",
+      "support": 872,
+      "ece": 0.006423843026240974,
+      "brier": 0.028184979729776228,
+      "positive_mean_probability": 0.6171326420671033,
+      "positive_calibration_gap": 0.3828673579328967,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 326 in The Indian Penal Code",
+      "support": 809,
+      "ece": 0.003240029454783586,
+      "brier": 0.02792595254157802,
+      "positive_mean_probability": 0.5824267101709614,
+      "positive_calibration_gap": 0.41757328982903863,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 406 in The Indian Penal Code",
+      "support": 724,
+      "ece": 0.00869603260601037,
+      "brier": 0.02186422915459748,
+      "positive_mean_probability": 0.5728387286089744,
+      "positive_calibration_gap": 0.42716127139102555,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 354 in The Indian Penal Code",
+      "support": 691,
+      "ece": 0.009761750206888752,
+      "brier": 0.03083535077066032,
+      "positive_mean_probability": 0.49502582016845936,
+      "positive_calibration_gap": 0.5049741798315406,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 468 in The Indian Penal Code",
+      "support": 689,
+      "ece": 0.010522968987582485,
+      "brier": 0.023688019597071206,
+      "positive_mean_probability": 0.5364360937658166,
+      "positive_calibration_gap": 0.4635639062341834,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 471 in The Indian Penal Code",
+      "support": 657,
+      "ece": 0.008126759073123255,
+      "brier": 0.022802052033307187,
+      "positive_mean_probability": 0.5205399702389931,
+      "positive_calibration_gap": 0.4794600297610069,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 504 in The Indian Penal Code",
+      "support": 690,
+      "ece": 0.009547011562182257,
+      "brier": 0.028807476362370472,
+      "positive_mean_probability": 0.5441252625773508,
+      "positive_calibration_gap": 0.45587473742264917,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 201 in The Indian Penal Code",
+      "support": 598,
+      "ece": 0.006515384056850634,
+      "brier": 0.018421096625329265,
+      "positive_mean_probability": 0.6349103974775778,
+      "positive_calibration_gap": 0.3650896025224222,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 363 in The Indian Penal Code",
+      "support": 559,
+      "ece": 0.004375087539278981,
+      "brier": 0.016522855560525015,
+      "positive_mean_probability": 0.6534655014164312,
+      "positive_calibration_gap": 0.3465344985835688,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 427 in The Indian Penal Code",
+      "support": 580,
+      "ece": 0.0060769401796038295,
+      "brier": 0.0231351365810136,
+      "positive_mean_probability": 0.5066541570486448,
+      "positive_calibration_gap": 0.4933458429513552,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 306 in The Indian Penal Code",
+      "support": 536,
+      "ece": 0.002818007156327454,
+      "brier": 0.012960901556942211,
+      "positive_mean_probability": 0.7032101212169776,
+      "positive_calibration_gap": 0.29678987878302243,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 467 in The Indian Penal Code",
+      "support": 526,
+      "ece": 0.004726998315790072,
+      "brier": 0.019924687575402552,
+      "positive_mean_probability": 0.48863328332938544,
+      "positive_calibration_gap": 0.5113667166706146,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 379 in The Indian Penal Code",
+      "support": 520,
+      "ece": 0.0028134969011131233,
+      "brier": 0.021487739279057012,
+      "positive_mean_probability": 0.48202802533814326,
+      "positive_calibration_gap": 0.5179719746618567,
+      "frequency_stratum": "frequent",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 452 in The Indian Penal Code",
+      "support": 486,
+      "ece": 0.006344716291739669,
+      "brier": 0.0201768175844125,
+      "positive_mean_probability": 0.49589630897570836,
+      "positive_calibration_gap": 0.5041036910242916,
+      "frequency_stratum": "medium",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 300 in The Indian Penal Code",
+      "support": 463,
+      "ece": 0.008531494722097546,
+      "brier": 0.02326814187958314,
+      "positive_mean_probability": 0.40518200444093383,
+      "positive_calibration_gap": 0.5948179955590662,
+      "frequency_stratum": "medium",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 366 in The Indian Penal Code",
+      "support": 448,
+      "ece": 0.004161203847178738,
+      "brier": 0.014848225602590408,
+      "positive_mean_probability": 0.6022551423403303,
+      "positive_calibration_gap": 0.3977448576596697,
+      "frequency_stratum": "medium",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 397 in The Indian Penal Code",
+      "support": 428,
+      "ece": 0.005705730145958187,
+      "brier": 0.01954382498303489,
+      "positive_mean_probability": 0.4702520256155452,
+      "positive_calibration_gap": 0.5297479743844549,
+      "frequency_stratum": "medium",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 482 in The Indian Penal Code",
+      "support": 420,
+      "ece": 0.004052937524526945,
+      "brier": 0.023703262156890205,
+      "positive_mean_probability": 0.31449843409317907,
+      "positive_calibration_gap": 0.6855015659068209,
+      "frequency_stratum": "medium",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 438 in The Indian Penal Code",
+      "support": 442,
+      "ece": 0.0038134658935763577,
+      "brier": 0.01320961010691351,
+      "positive_mean_probability": 0.6218042626028922,
+      "positive_calibration_gap": 0.37819573739710777,
+      "frequency_stratum": "medium",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 353 in The Indian Penal Code",
+      "support": 481,
+      "ece": 0.0037369071985895253,
+      "brier": 0.018616619733832447,
+      "positive_mean_probability": 0.5015755413249786,
+      "positive_calibration_gap": 0.4984244586750214,
+      "frequency_stratum": "medium",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 304B in The Indian Penal Code",
+      "support": 397,
+      "ece": 0.0035352656347134134,
+      "brier": 0.012065002809842974,
+      "positive_mean_probability": 0.6453965925947422,
+      "positive_calibration_gap": 0.35460340740525775,
+      "frequency_stratum": "medium",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 392 in The Indian Penal Code",
+      "support": 351,
+      "ece": 0.006434198696052876,
+      "brier": 0.014120170067042507,
+      "positive_mean_probability": 0.5093356192517693,
+      "positive_calibration_gap": 0.4906643807482307,
+      "frequency_stratum": "medium",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 342 in The Indian Penal Code",
+      "support": 387,
+      "ece": 0.004561648842855091,
+      "brier": 0.016343394307613605,
+      "positive_mean_probability": 0.46560374355485923,
+      "positive_calibration_gap": 0.5343962564451408,
+      "frequency_stratum": "medium",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 109 in The Indian Penal Code",
+      "support": 325,
+      "ece": 0.004081921862209642,
+      "brier": 0.017841418810786987,
+      "positive_mean_probability": 0.31729950230124754,
+      "positive_calibration_gap": 0.6827004976987525,
+      "frequency_stratum": "medium",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 3 in The Indian Penal Code",
+      "support": 322,
+      "ece": 0.009424640879005191,
+      "brier": 0.027069123310432378,
+      "positive_mean_probability": 0.16157528211197078,
+      "positive_calibration_gap": 0.8384247178880292,
+      "frequency_stratum": "medium",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 409 in The Indian Penal Code",
+      "support": 324,
+      "ece": 0.0047599278115042,
+      "brier": 0.013142281226371358,
+      "positive_mean_probability": 0.4615994499599978,
+      "positive_calibration_gap": 0.5384005500400022,
+      "frequency_stratum": "medium",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 448 in The Indian Penal Code",
+      "support": 333,
+      "ece": 0.0027498928066507014,
+      "brier": 0.01321217149066773,
+      "positive_mean_probability": 0.5393844088275243,
+      "positive_calibration_gap": 0.46061559117247575,
+      "frequency_stratum": "medium",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 332 in The Indian Penal Code",
+      "support": 312,
+      "ece": 0.0023616581397176897,
+      "brier": 0.012644157790951854,
+      "positive_mean_probability": 0.4903934512380977,
+      "positive_calibration_gap": 0.5096065487619024,
+      "frequency_stratum": "medium",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 120 in The Indian Penal Code",
+      "support": 257,
+      "ece": 0.004284725154839287,
+      "brier": 0.017261489647538396,
+      "positive_mean_probability": 0.1550000970686816,
+      "positive_calibration_gap": 0.8449999029313184,
+      "frequency_stratum": "medium",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 313 in The Indian Penal Code",
+      "support": 256,
+      "ece": 0.004551890561716825,
+      "brier": 0.018301539233040086,
+      "positive_mean_probability": 0.14564431040096698,
+      "positive_calibration_gap": 0.854355689599033,
+      "frequency_stratum": "medium",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 107 in The Indian Penal Code",
+      "support": 220,
+      "ece": 0.0025610861352304577,
+      "brier": 0.011800938782228777,
+      "positive_mean_probability": 0.38201039810769377,
+      "positive_calibration_gap": 0.6179896018923062,
+      "frequency_stratum": "medium",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 186 in The Indian Penal Code",
+      "support": 210,
+      "ece": 0.004721868291389765,
+      "brier": 0.009522403404786647,
+      "positive_mean_probability": 0.43778532175576707,
+      "positive_calibration_gap": 0.562214678244233,
+      "frequency_stratum": "medium",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 511 in The Indian Penal Code",
+      "support": 230,
+      "ece": 0.003756052085053462,
+      "brier": 0.011710465170621367,
+      "positive_mean_probability": 0.3382923289549325,
+      "positive_calibration_gap": 0.6617076710450676,
+      "frequency_stratum": "medium",
+      "conformal_mode": "label-conditional"
+    },
+    {
+      "label": "Section 156 in The Indian Penal Code",
+      "support": 215,
+      "ece": 0.003018389491894777,
+      "brier": 0.013180020869761156,
+      "positive_mean_probability": 0.2883916414405551,
+      "positive_calibration_gap": 0.7116083585594448,
+      "frequency_stratum": "medium",
+      "conformal_mode": "label-conditional"
+    }
+  ],
+  "class_frequency_strata": {
+    "rare": {
+      "labels": 0,
+      "label_instances": 0,
+      "ece": null,
+      "brier": null,
+      "positive_coverage": null
+    },
+    "medium": {
+      "labels": 21,
+      "label_instances": 259602,
+      "ece": 0.0017878585836491544,
+      "brier": 0.016265765665187757,
+      "positive_coverage": 0.91665526207746
+    },
+    "frequent": {
+      "labels": 29,
+      "label_instances": 358498,
+      "ece": 0.004508148173196767,
+      "brier": 0.036103736360699884,
+      "positive_coverage": 0.8986272142837091
+    }
+  },
+  "conformal": {
+    "objective": "marginal label-conditional plausibility coverage under exchangeability",
+    "positive_label_instance_coverage": 0.9016958628401044,
+    "negative_label_instance_coverage": 0.8979122766754988,
+    "case_level_simultaneous_coverage": 0.035107587768969425,
+    "mean_positive_prediction_set_size": 12.461818475974761,
+    "prediction_set_size_distribution": {
+      "2": 5,
+      "3": 26,
+      "4": 97,
+      "5": 245,
+      "6": 514,
+      "7": 747,
+      "8": 999,
+      "9": 1106,
+      "10": 1222,
+      "11": 1083,
+      "12": 1013,
+      "13": 910,
+      "14": 824,
+      "15": 720,
+      "16": 617,
+      "17": 487,
+      "18": 381,
+      "19": 308,
+      "20": 218,
+      "21": 149,
+      "22": 153,
+      "23": 117,
+      "24": 104,
+      "25": 84,
+      "26": 45,
+      "27": 56,
+      "28": 43,
+      "29": 22,
+      "30": 31,
+      "31": 11,
+      "32": 8,
+      "33": 4,
+      "34": 10,
+      "35": 2,
+      "42": 1
+    },
+    "state_distribution": {
+      "abstain-conflict": 3934,
+      "excluded": 460113,
+      "included": 91788,
+      "uncertain": 62265
+    }
+  },
+  "selective_risk_curve": [
+    {
+      "coverage": 0.1,
+      "selective_hamming_risk": 0.010388349514563244,
+      "abstention_rate": 0.9
+    },
+    {
+      "coverage": 0.2,
+      "selective_hamming_risk": 0.013988673139158525,
+      "abstention_rate": 0.8
+    },
+    {
+      "coverage": 0.30000000000000004,
+      "selective_hamming_risk": 0.016488673139158472,
+      "abstention_rate": 0.7
+    },
+    {
+      "coverage": 0.4,
+      "selective_hamming_risk": 0.019178802588996735,
+      "abstention_rate": 0.6
+    },
+    {
+      "coverage": 0.5,
+      "selective_hamming_risk": 0.021381653454133565,
+      "abstention_rate": 0.5
+    },
+    {
+      "coverage": 0.6,
+      "selective_hamming_risk": 0.02356748011325327,
+      "abstention_rate": 0.4
+    },
+    {
+      "coverage": 0.7000000000000001,
+      "selective_hamming_risk": 0.026037212527447062,
+      "abstention_rate": 0.29999999999999993
+    },
+    {
+      "coverage": 0.8,
+      "selective_hamming_risk": 0.028862372332895125,
+      "abstention_rate": 0.19999999999999996
+    },
+    {
+      "coverage": 0.9,
+      "selective_hamming_risk": 0.03211325842696611,
+      "abstention_rate": 0.09999999999999998
+    },
+    {
+      "coverage": 1.0,
+      "selective_hamming_risk": 0.03756673677398481,
+      "abstention_rate": 0.0
+    }
+  ],
+  "distribution_shift_sensitivity": {
+    "proxy": "narrative character-length quartiles; descriptive, not a validated deployment shift",
+    "short_quartile_records": 3091,
+    "long_quartile_records": 3091,
+    "short_brier": 0.03010397516333762,
+    "long_brier": 0.028878790479955303
+  },
+  "unsupported_labels": [],
+  "interpretation": "Coverage and probability calibration describe statistical IPC label behaviour. They do not measure BNS performance, legal accuracy, factual truth, or guilt."
+}

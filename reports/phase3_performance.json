@@ -1,0 +1,51 @@
+{
+  "version": "3.0.0",
+  "generated_at_utc": "2026-12-03T09:15:20.892801+00:00",
+  "fixture": "explicitly synthetic latency narrative",
+  "hardware": {
+    "logical_cpu": 3,
+    "ram_bytes": 10452434944,
+    "gpu": "unavailable"
+  },
+  "model": {
+    "load_ms": 869.7391300001982,
+    "warm_single_record_inference": {
+      "iterations": 30,
+      "mean_ms": 15.808052066677192,
+      "median_ms": 15.622861500332874,
+      "p95_ms": 16.75122000006013,
+      "min_ms": 14.909596000052261,
+      "max_ms": 18.743080000149348
+    },
+    "base_artifact_bytes": 15873880,
+    "calibration_artifact_bytes": 4153,
+    "rss_growth_bytes": 68980736
+  },
+  "retrieval": {
+    "iterations": 30,
+    "mean_ms": 3.7730409333259254,
+    "median_ms": 3.6832980001690885,
+    "p95_ms": 3.9318809999713267,
+    "min_ms": 3.4555769998405594,
+    "max_ms": 5.50981900005354
+  },
+  "graph_query": {
+    "iterations": 50,
+    "mean_ms": 2.730663160009499,
+    "median_ms": 2.7057655001954117,
+    "p95_ms": 2.8685750003205612,
+    "min_ms": 2.6200220004284347,
+    "max_ms": 3.4570879997772863
+  },
+  "frontend_root_http": {
+    "iterations": 10,
+    "mean_ms": 5.180671100015388,
+    "median_ms": 2.611058999946181,
+    "p95_ms": 5.016478000015923,
+    "min_ms": 1.7424050001864089,
+    "max_ms": 26.524668000092788
+  },
+  "process_rss_bytes": 206180352,
+  "python_tracemalloc_peak_bytes": 39172150,
+  "limitations": "Local idle measurements on this 3-vCPU environment; not a concurrency or production load test."
+}

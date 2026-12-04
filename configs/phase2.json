@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "base_artifact": "artifacts/tfidf_logreg/model.joblib",
+  "processed_dataset": "datasets/processed/lawguard_dataset.csv",
+  "split_manifest": "datasets/processed/split_manifest.csv",
+  "calibration_manifest": "datasets/processed/calibration_fit_manifest.csv",
+  "calibrated_artifact": "artifacts/tfidf_logreg_calibrated/calibration.joblib",
+  "mapping_path": "knowledge/mappings/ipc_bns_mapping.csv",
+  "conformal_alpha": 0.1,
+  "minimum_class_examples": 20,
+  "max_api_predictions": 10,
+  "review_database": "datasets/annotations/lawguard_review.sqlite",
+  "reviewer_registry": "configs/reviewer_registry.json"
+}

@@ -1,0 +1,36 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.cache/
+node_modules/
+.next/
+test-results/
+playwright-report/
+shared/.orbit-os/
+mlruns/
+logs/*.log
+
+# Original and derived legal records stay local unless a licence/privacy review approves release.
+datasets/raw/*
+!datasets/raw/.gitkeep
+datasets/interim/*
+!datasets/interim/.gitkeep
+datasets/processed/*
+!datasets/processed/.gitkeep
+datasets/annotations/*.xlsx
+datasets/annotations/*.sqlite
+datasets/annotations/*.sqlite-*
+datasets/annotations/uploads/*
+!datasets/annotations/uploads/.gitkeep
+datasets/benchmark/*.jsonl
+artifacts/*
+!artifacts/.gitkeep
+reports/figures/*.png
+knowledge/statutes/official/*
+
+# Local reviewer registry can contain identity/qualification information.
+configs/reviewer_registry.json
+!configs/reviewer_registry.example.json
+

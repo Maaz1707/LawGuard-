@@ -1,0 +1,56 @@
+{
+  "catalog_version": "1.0.0",
+  "sources": [
+    {
+      "id": "lesicin_github",
+      "kind": "github_code_metadata",
+      "landing_url": "https://github.com/Law-AI/LeSICiN",
+      "api_url": "https://api.github.com/repos/Law-AI/LeSICiN",
+      "license": "no repository licence declared",
+      "blocker": "Repository publishes code but no dataset files and GitHub reports no repository licence; records use the licensed Zenodo release."
+    },
+    {
+      "id": "lesicin_zenodo_6053791",
+      "kind": "zenodo",
+      "landing_url": "https://zenodo.org/records/6053791",
+      "api_url": "https://zenodo.org/api/records/6053791",
+      "doi": "10.5281/zenodo.6053791",
+      "license": "CC-BY-4.0",
+      "download_files": ["train.jsonl", "dev.jsonl", "test.jsonl", "secs.jsonl", "label_vocab.json", "schemas.json"]
+    },
+    {
+      "id": "iltur_huggingface",
+      "kind": "metadata_only_gated",
+      "landing_url": "https://huggingface.co/datasets/Exploration-Lab/IL-TUR",
+      "api_url": "https://huggingface.co/api/datasets/Exploration-Lab/IL-TUR",
+      "license": "CC-BY-NC-SA-4.0",
+      "blocker": "Files require Hugging Face gated-repository authorization (HTTP 401 without a token)."
+    },
+    {
+      "id": "ilsic_github",
+      "kind": "github_code_metadata",
+      "landing_url": "https://github.com/Law-AI/ilsic",
+      "api_url": "https://api.github.com/repos/Law-AI/ilsic",
+      "license": "MIT",
+      "blocker": "Repository tree contains code and experiment outputs, not the underlying dataset."
+    },
+    {
+      "id": "ncrb_sankalan",
+      "kind": "official_legal_source",
+      "landing_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/Index.html",
+      "license": "not-stated; citation use only"
+    },
+    {
+      "id": "ncrb_ipc_bns_table",
+      "kind": "official_legal_source",
+      "landing_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "license": "not-stated; citation use only"
+    },
+    {
+      "id": "bprd_bns_ipc_comparison",
+      "kind": "official_legal_source",
+      "landing_url": "https://bprd.mha.gov.in/uploads/pdf/COMPARISON%20SUMMARY%20BNS%20to%20IPC%20.pdf",
+      "license": "not-stated; citation use only"
+    }
+  ]
+}
