@@ -1,5 +1,11 @@
 # Progress
 
+## Vercel preparation — 2026-12-06
+
+- Added a frontend Vercel configuration using the native Next.js build; select `apps/web-next` as the project Root Directory.
+- Verified authenticated GitHub account Maaz1707 and configured repository-local future commit identity to its GitHub noreply address.
+- Full API operation still requires a separately hosted backend and `LAWGUARD_API_INTERNAL_URL`; frontend deployment alone does not deploy models or the database.
+
 Last updated: 2026-11-26 UTC
 
 ## Phase 1 status

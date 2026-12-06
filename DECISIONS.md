@@ -1,5 +1,9 @@
 # Decision log
 
+## 2026-12-06 — Vercel frontend deployment
+
+Use Vercel's native Next.js build from `apps/web-next`; retain the standalone preparation command for Docker/local operation. Keep the existing repository and use the authenticated owner's GitHub noreply identity for future commits. Backend hosting remains separate.
+
 ## 2026-11-26 — records source
 
 Use Zenodo record 6053791 as the authoritative LeSICiN record source because it publishes checksums and a CC BY 4.0 licence. Treat GitHub code as contextual only because its repository API declares no licence.
