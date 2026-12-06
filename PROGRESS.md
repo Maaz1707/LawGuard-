@@ -1,5 +1,10 @@
 # Progress
 
+## Temporary guest access — 2026-12-06
+
+- Visitors can enter the workspace without supplying login credentials. Each browser session receives its own analyst identity and cannot access other users' cases or administrator tools.
+- Set `LAWGUARD_GUEST_ACCESS=0` on the backend to disable new guest sessions. A deployed backend with model artefacts is still required for inference.
+
 ## Vercel preparation — 2026-12-06
 
 - Added a frontend Vercel configuration using the native Next.js build; select `apps/web-next` as the project Root Directory.

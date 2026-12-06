@@ -12,8 +12,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 }
 export function useAuth() { return useContext(Auth); }
 export function Protected({ children }: { children: ReactNode }) {
-  const { user, loading } = useAuth(); const router = useRouter(); const path = usePathname();
-  useEffect(() => { if (!loading && !user) router.replace(`/login?next=${encodeURIComponent(path)}`); }, [loading, user, path, router]);
+  const { user, loading, refresh } = useAuth(); const [error, setError] = useState("");
+  useEffect(() => {
+    if (!loading && !user) {
+      api<{access_token:string}>("/auth/guest", {method:"POST"}).then(async result => {setToken(result.access_token); await refresh();}).catch(cause => setError(cause.message));
+    }
+  }, [loading, user]);
+  if (error) return <div className="mx-auto max-w-lg p-10"><h1 className="text-xl font-semibold">The service is unavailable</h1><p className="mt-3">{error}</p><p className="mt-3">The website needs a running LawGuard API. Please try again later or sign in with an existing account.</p><a href="/login" className="mt-4 block text-blue-700 underline">Account sign-in</a></div>;
   if (loading || !user) return <div className="grid min-h-screen place-items-center text-sm text-slate-500">Verifying secure session…</div>;
   return children;
 }

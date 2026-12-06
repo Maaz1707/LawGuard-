@@ -1,5 +1,9 @@
 # Decision log
 
+## 2026-12-06 — Temporary public guest sessions
+
+Implement anonymous entry through isolated server-issued analyst sessions rather than a shared account. Keep ownership and reviewer permissions enforced. Guest access is reversible through `LAWGUARD_GUEST_ACCESS`.
+
 ## 2026-12-06 — Vercel frontend deployment
 
 Use Vercel's native Next.js build from `apps/web-next`; retain the standalone preparation command for Docker/local operation. Keep the existing repository and use the authenticated owner's GitHub noreply identity for future commits. Backend hosting remains separate.

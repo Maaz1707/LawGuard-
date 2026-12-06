@@ -113,6 +113,18 @@ def login(payload: LoginRequest, request: Request, db: Session = Depends(get_db)
     return {"access_token": create_token(user), "token_type": "bearer", "expires_in": 3600, "user": {"id": user.id, "email": user.email, "display_name": user.display_name, "role": user.role}}
 
 
+@router.post("/auth/guest", status_code=201)
+def guest_session(request: Request, db: Session = Depends(get_db)):
+    if os.environ.get("LAWGUARD_GUEST_ACCESS", "1") != "1":
+        raise HTTPException(status_code=403, detail="Guest access is disabled")
+    guest_id = uuid.uuid4().hex
+    user = User(email=f"guest-{guest_id}@guest.invalid", display_name="Guest visitor", role="analyst", password_hash="disabled-guest-password")
+    with transaction(db):
+        db.add(user); db.flush()
+        record_audit(db, request_id(request), "auth.guest", "user", user.id, user.id)
+    return {"access_token": create_token(user), "token_type": "bearer"}
+
+
 @router.get("/auth/me")
 def me(user: User = Depends(current_user)):
     return {"id": user.id, "email": user.email, "display_name": user.display_name, "role": user.role}

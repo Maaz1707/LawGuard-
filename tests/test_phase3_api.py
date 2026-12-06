@@ -92,3 +92,18 @@ def test_phase3_health_and_structured_errors():
         assert failure.json()["error"]["code"] == "UNAUTHENTICATED"
         assert failure.headers["x-request-id"]
     app.dependency_overrides.clear(); engine.dispose()
+
+
+def test_guest_sessions_are_isolated_and_cannot_administer():
+    client, engine = client_with_database()
+    with client:
+        first = client.post("/api/v3/auth/guest")
+        second = client.post("/api/v3/auth/guest")
+        assert first.status_code == second.status_code == 201
+        a = {"Authorization": f"Bearer {first.json()['access_token']}"}
+        b = {"Authorization": f"Bearer {second.json()['access_token']}"}
+        case = client.post("/api/v3/cases", headers=a, json={"title":"Synthetic guest fixture", "narrative":"A synthetic person allegedly threatened another person during a dispute."})
+        assert case.status_code == 201
+        assert client.get(f"/api/v3/cases/{case.json()['id']}", headers=b).status_code == 403
+        assert client.get("/api/v3/admin/users", headers=a).status_code == 403
+    app.dependency_overrides.clear(); engine.dispose()
