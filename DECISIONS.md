@@ -1,5 +1,9 @@
 # Decision log
 
+## 2026-12-07 — Hosting pricing gate
+
+Do not provision paid Hugging Face hardware: the authorised target is free hosting, and the create-Space API returned HTTP 402 requiring PRO for cpu-basic Docker/Gradio Spaces. Retain the prepared package while selecting an available free backend option.
+
 ## 2026-12-07 — Free Space demonstration scope
 
 Package the backend using an explicit file allow-list, pin the saved model's scikit-learn version, disable administrator bootstrap and use a new empty reviewer registry. Treat free Space storage as ephemeral and restrict the demonstration to synthetic inputs until durable storage and privacy approval exist.

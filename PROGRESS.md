@@ -1,5 +1,11 @@
 # Progress
 
+## Hugging Face deployment attempt — 2026-12-07
+
+- Secure token authentication succeeded for the intended account.
+- Docker Space creation was rejected with HTTP 402: provider reports free cpu-basic Docker/Gradio hosting now requires PRO. No Space, model upload or paid resource was created.
+- Prior expectation of free Docker Space hosting is superseded by the observed provider response. Public inference remains blocked by backend hosting.
+
 ## Free backend packaging — 2026-12-07
 
 - Added and executed `scripts/package_hf_space.py`, producing an allow-listed Docker Space package with the serving model, calibration and legal correspondence only; no source records, existing accounts, uploads or case databases are copied.
