@@ -1,5 +1,10 @@
 # Progress
 
+## Free backend packaging — 2026-12-07
+
+- Added and executed `scripts/package_hf_space.py`, producing an allow-listed Docker Space package with the serving model, calibration and legal correspondence only; no source records, existing accounts, uploads or case databases are copied.
+- Hugging Face deployment awaits secure workspace authentication. Free ephemeral storage is suitable for synthetic demonstrations, not durable case storage. No upload or cloud deployment is claimed.
+
 ## Vercel live API diagnosis — 2026-12-07
 
 - Verified public landing returns 200 but guest/health requests return Vercel `DNS_HOSTNAME_RESOLVED_PRIVATE` from the localhost rewrite.

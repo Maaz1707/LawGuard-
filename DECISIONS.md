@@ -1,5 +1,9 @@
 # Decision log
 
+## 2026-12-07 — Free Space demonstration scope
+
+Package the backend using an explicit file allow-list, pin the saved model's scikit-learn version, disable administrator bootstrap and use a new empty reviewer registry. Treat free Space storage as ephemeral and restrict the demonstration to synthetic inputs until durable storage and privacy approval exist.
+
 ## 2026-12-07 — Runtime API proxy
 
 Use a server-side route proxy so hosted frontend API failures are structured and backend configuration is read at runtime. Do not default Vercel requests to localhost. Backend service provisioning and authorised model transfer are prerequisites to public inference.
