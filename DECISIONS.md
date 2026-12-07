@@ -1,5 +1,9 @@
 # Decision log
 
+## 2026-12-07 — Runtime API proxy
+
+Use a server-side route proxy so hosted frontend API failures are structured and backend configuration is read at runtime. Do not default Vercel requests to localhost. Backend service provisioning and authorised model transfer are prerequisites to public inference.
+
 ## 2026-12-06 — Temporary public guest sessions
 
 Implement anonymous entry through isolated server-issued analyst sessions rather than a shared account. Keep ownership and reviewer permissions enforced. Guest access is reversible through `LAWGUARD_GUEST_ACCESS`.

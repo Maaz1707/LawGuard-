@@ -1,5 +1,11 @@
 # Progress
 
+## Vercel live API diagnosis — 2026-12-07
+
+- Verified public landing returns 200 but guest/health requests return Vercel `DNS_HOSTNAME_RESOLVED_PRIVATE` from the localhost rewrite.
+- Replaced build-time rewrites with a runtime API proxy that forwards only required headers and returns explicit configuration/unavailability errors. Vercel requires a public HTTPS backend; local development retains localhost.
+- Backend deployment remains blocked by unavailable hosting credentials and the local-only model/data policy. No external model upload or simulated inference was introduced.
+
 ## Temporary guest access — 2026-12-06
 
 - Visitors can enter the workspace without supplying login credentials. Each browser session receives its own analyst identity and cannot access other users' cases or administrator tools.
