@@ -1,0 +1,654 @@
+{
+  "experiment_version": "1.0.0",
+  "model_name": "tfidf_logreg",
+  "target": "50-label IPC multi-label classification; candidate BNS mappings are not targets",
+  "seed": 42,
+  "dataset_version": "LeSICiN-Zenodo-6053791",
+  "split_manifest_sha256": "76885d96f6b7488cf41d21d8d25c9a52b247caed024da8fa7fece5cd736c3636",
+  "config_sha256": "1e6be0219abd78e6d6e7df354a3571b287ead970a6a2f72bee244b326a4d3ce2",
+  "software": {
+    "python": "3.12.14",
+    "scikit_learn": "1.8.0"
+  },
+  "counts": {
+    "train": 38772,
+    "validation": 4538,
+    "test": 12362
+  },
+  "features": 40000,
+  "vectorizer_seconds": 131.9001833830007,
+  "training_seconds": 348.93070191399966,
+  "test_scoring_seconds": 1.2868704819993582,
+  "latency_sample_records": 256,
+  "latency_ms_per_record": 2.305936867188052,
+  "peak_rss_kib": 2593852,
+  "rss_growth_kib": 0,
+  "validation_metrics": {
+    "micro_f1": 0.7392210498892796,
+    "macro_f1": 0.6836939900424689,
+    "micro_precision": 0.7621541767391888,
+    "micro_recall": 0.7176277187658068,
+    "macro_precision": 0.7213917695220425,
+    "macro_recall": 0.6590029544689534,
+    "hamming_loss": 0.03529308065226972,
+    "exact_match_ratio": 0.26906126046716616,
+    "micro_average_precision": 0.778202269341346,
+    "per_label": [
+      {
+        "label": "Section 34 in The Indian Penal Code",
+        "f1": 0.789587852494577,
+        "support": 1376,
+        "threshold": 0.5
+      },
+      {
+        "label": "Section 302 in The Indian Penal Code",
+        "f1": 0.8789860997547015,
+        "support": 1231,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 506 in The Indian Penal Code",
+        "f1": 0.7416851441241685,
+        "support": 926,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 323 in The Indian Penal Code",
+        "f1": 0.7792980368828079,
+        "support": 908,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 307 in The Indian Penal Code",
+        "f1": 0.815365551425031,
+        "support": 834,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 147 in The Indian Penal Code",
+        "f1": 0.7749469214437368,
+        "support": 497,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 148 in The Indian Penal Code",
+        "f1": 0.7821350762527233,
+        "support": 472,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 120B in The Indian Penal Code",
+        "f1": 0.6802575107296137,
+        "support": 477,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 420 in The Indian Penal Code",
+        "f1": 0.7660455486542443,
+        "support": 482,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 498A in The Indian Penal Code",
+        "f1": 0.8403908794788274,
+        "support": 456,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 149 in The Indian Penal Code",
+        "f1": 0.8014101057579318,
+        "support": 435,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 376 in The Indian Penal Code",
+        "f1": 0.8137472283813747,
+        "support": 434,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 324 in The Indian Penal Code",
+        "f1": 0.7103538663171691,
+        "support": 426,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 341 in The Indian Penal Code",
+        "f1": 0.752317880794702,
+        "support": 370,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 304 in The Indian Penal Code",
+        "f1": 0.6878980891719745,
+        "support": 373,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 294 in The Indian Penal Code",
+        "f1": 0.6464646464646465,
+        "support": 195,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 325 in The Indian Penal Code",
+        "f1": 0.7159663865546219,
+        "support": 326,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 326 in The Indian Penal Code",
+        "f1": 0.7447552447552448,
+        "support": 313,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 406 in The Indian Penal Code",
+        "f1": 0.7151767151767152,
+        "support": 278,
+        "threshold": 0.8
+      },
+      {
+        "label": "Section 354 in The Indian Penal Code",
+        "f1": 0.6942148760330579,
+        "support": 260,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 468 in The Indian Penal Code",
+        "f1": 0.7255985267034991,
+        "support": 265,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 471 in The Indian Penal Code",
+        "f1": 0.7104072398190046,
+        "support": 246,
+        "threshold": 0.8
+      },
+      {
+        "label": "Section 504 in The Indian Penal Code",
+        "f1": 0.6398467432950191,
+        "support": 277,
+        "threshold": 0.8
+      },
+      {
+        "label": "Section 201 in The Indian Penal Code",
+        "f1": 0.7452830188679245,
+        "support": 223,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 363 in The Indian Penal Code",
+        "f1": 0.7958656330749354,
+        "support": 207,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 427 in The Indian Penal Code",
+        "f1": 0.7061855670103093,
+        "support": 209,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 306 in The Indian Penal Code",
+        "f1": 0.7958656330749354,
+        "support": 202,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 467 in The Indian Penal Code",
+        "f1": 0.6612903225806451,
+        "support": 196,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 379 in The Indian Penal Code",
+        "f1": 0.65625,
+        "support": 198,
+        "threshold": 0.8
+      },
+      {
+        "label": "Section 452 in The Indian Penal Code",
+        "f1": 0.7183908045977011,
+        "support": 186,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 300 in The Indian Penal Code",
+        "f1": 0.5780346820809249,
+        "support": 179,
+        "threshold": 0.8
+      },
+      {
+        "label": "Section 366 in The Indian Penal Code",
+        "f1": 0.7195121951219512,
+        "support": 168,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 397 in The Indian Penal Code",
+        "f1": 0.5863013698630137,
+        "support": 169,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 482 in The Indian Penal Code",
+        "f1": 0.5471698113207547,
+        "support": 172,
+        "threshold": 0.8
+      },
+      {
+        "label": "Section 438 in The Indian Penal Code",
+        "f1": 0.7492063492063492,
+        "support": 156,
+        "threshold": 0.9
+      },
+      {
+        "label": "Section 353 in The Indian Penal Code",
+        "f1": 0.7444794952681388,
+        "support": 166,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 304B in The Indian Penal Code",
+        "f1": 0.7109634551495017,
+        "support": 149,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 392 in The Indian Penal Code",
+        "f1": 0.6390041493775933,
+        "support": 132,
+        "threshold": 0.8
+      },
+      {
+        "label": "Section 342 in The Indian Penal Code",
+        "f1": 0.6148148148148148,
+        "support": 130,
+        "threshold": 0.5
+      },
+      {
+        "label": "Section 109 in The Indian Penal Code",
+        "f1": 0.5148514851485149,
+        "support": 124,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 3 in The Indian Penal Code",
+        "f1": 0.33653846153846156,
+        "support": 123,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 409 in The Indian Penal Code",
+        "f1": 0.6301369863013698,
+        "support": 123,
+        "threshold": 0.8
+      },
+      {
+        "label": "Section 448 in The Indian Penal Code",
+        "f1": 0.7557603686635944,
+        "support": 119,
+        "threshold": 0.8
+      },
+      {
+        "label": "Section 332 in The Indian Penal Code",
+        "f1": 0.730593607305936,
+        "support": 104,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 120 in The Indian Penal Code",
+        "f1": 0.3628691983122363,
+        "support": 98,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 313 in The Indian Penal Code",
+        "f1": 0.3492063492063492,
+        "support": 99,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 107 in The Indian Penal Code",
+        "f1": 0.6040268456375839,
+        "support": 85,
+        "threshold": 0.8
+      },
+      {
+        "label": "Section 186 in The Indian Penal Code",
+        "f1": 0.732824427480916,
+        "support": 80,
+        "threshold": 0.9
+      },
+      {
+        "label": "Section 511 in The Indian Penal Code",
+        "f1": 0.6133333333333333,
+        "support": 82,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 156 in The Indian Penal Code",
+        "f1": 0.3790849673202614,
+        "support": 80,
+        "threshold": 0.8
+      }
+    ]
+  },
+  "test_metrics": {
+    "micro_f1": 0.7230989611546471,
+    "macro_f1": 0.6585868886002868,
+    "micro_precision": 0.748162909453232,
+    "micro_recall": 0.6996598956392098,
+    "macro_precision": 0.7044584317310821,
+    "macro_recall": 0.6289037215603364,
+    "hamming_loss": 0.0372156608962951,
+    "exact_match_ratio": 0.2523054521922019,
+    "micro_average_precision": 0.7607905885983713,
+    "per_label": [
+      {
+        "label": "Section 34 in The Indian Penal Code",
+        "f1": 0.7774699907663897,
+        "support": 3734,
+        "threshold": 0.5
+      },
+      {
+        "label": "Section 302 in The Indian Penal Code",
+        "f1": 0.8703269200688253,
+        "support": 3246,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 506 in The Indian Penal Code",
+        "f1": 0.7210751850409037,
+        "support": 2561,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 323 in The Indian Penal Code",
+        "f1": 0.7638948728996122,
+        "support": 2492,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 307 in The Indian Penal Code",
+        "f1": 0.7866384380145848,
+        "support": 2225,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 147 in The Indian Penal Code",
+        "f1": 0.7580461946232487,
+        "support": 1384,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 148 in The Indian Penal Code",
+        "f1": 0.7719580983078163,
+        "support": 1293,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 120B in The Indian Penal Code",
+        "f1": 0.7032208588957055,
+        "support": 1295,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 420 in The Indian Penal Code",
+        "f1": 0.7675421403371226,
+        "support": 1269,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 498A in The Indian Penal Code",
+        "f1": 0.8296478296478297,
+        "support": 1200,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 149 in The Indian Penal Code",
+        "f1": 0.774526678141136,
+        "support": 1193,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 376 in The Indian Penal Code",
+        "f1": 0.7883817427385892,
+        "support": 1165,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 324 in The Indian Penal Code",
+        "f1": 0.7133204633204633,
+        "support": 1146,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 341 in The Indian Penal Code",
+        "f1": 0.727447216890595,
+        "support": 1073,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 304 in The Indian Penal Code",
+        "f1": 0.665648854961832,
+        "support": 987,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 294 in The Indian Penal Code",
+        "f1": 0.7457428068115091,
+        "support": 907,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 325 in The Indian Penal Code",
+        "f1": 0.727161250766401,
+        "support": 872,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 326 in The Indian Penal Code",
+        "f1": 0.7015635622025833,
+        "support": 809,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 406 in The Indian Penal Code",
+        "f1": 0.7302904564315352,
+        "support": 724,
+        "threshold": 0.8
+      },
+      {
+        "label": "Section 354 in The Indian Penal Code",
+        "f1": 0.6291768541157294,
+        "support": 691,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 468 in The Indian Penal Code",
+        "f1": 0.7060420909708078,
+        "support": 689,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 471 in The Indian Penal Code",
+        "f1": 0.713678844519966,
+        "support": 657,
+        "threshold": 0.8
+      },
+      {
+        "label": "Section 504 in The Indian Penal Code",
+        "f1": 0.6304654442877292,
+        "support": 690,
+        "threshold": 0.8
+      },
+      {
+        "label": "Section 201 in The Indian Penal Code",
+        "f1": 0.7438162544169611,
+        "support": 598,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 363 in The Indian Penal Code",
+        "f1": 0.7526673132880698,
+        "support": 559,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 427 in The Indian Penal Code",
+        "f1": 0.6579683131407269,
+        "support": 580,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 306 in The Indian Penal Code",
+        "f1": 0.8015414258188824,
+        "support": 536,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 467 in The Indian Penal Code",
+        "f1": 0.671875,
+        "support": 526,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 379 in The Indian Penal Code",
+        "f1": 0.617611580217129,
+        "support": 520,
+        "threshold": 0.8
+      },
+      {
+        "label": "Section 452 in The Indian Penal Code",
+        "f1": 0.6519823788546255,
+        "support": 486,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 300 in The Indian Penal Code",
+        "f1": 0.5336538461538461,
+        "support": 463,
+        "threshold": 0.8
+      },
+      {
+        "label": "Section 366 in The Indian Penal Code",
+        "f1": 0.7233560090702947,
+        "support": 448,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 397 in The Indian Penal Code",
+        "f1": 0.6043478260869565,
+        "support": 428,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 482 in The Indian Penal Code",
+        "f1": 0.42482758620689653,
+        "support": 420,
+        "threshold": 0.8
+      },
+      {
+        "label": "Section 438 in The Indian Penal Code",
+        "f1": 0.7583732057416268,
+        "support": 442,
+        "threshold": 0.9
+      },
+      {
+        "label": "Section 353 in The Indian Penal Code",
+        "f1": 0.6584269662921348,
+        "support": 481,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 304B in The Indian Penal Code",
+        "f1": 0.730723606168446,
+        "support": 397,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 392 in The Indian Penal Code",
+        "f1": 0.6646433990895296,
+        "support": 351,
+        "threshold": 0.8
+      },
+      {
+        "label": "Section 342 in The Indian Penal Code",
+        "f1": 0.6377171215880894,
+        "support": 387,
+        "threshold": 0.5
+      },
+      {
+        "label": "Section 109 in The Indian Penal Code",
+        "f1": 0.48188405797101447,
+        "support": 325,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 3 in The Indian Penal Code",
+        "f1": 0.21487603305785125,
+        "support": 322,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 409 in The Indian Penal Code",
+        "f1": 0.6306620209059234,
+        "support": 324,
+        "threshold": 0.8
+      },
+      {
+        "label": "Section 448 in The Indian Penal Code",
+        "f1": 0.6471600688468159,
+        "support": 333,
+        "threshold": 0.8
+      },
+      {
+        "label": "Section 332 in The Indian Penal Code",
+        "f1": 0.6363636363636364,
+        "support": 312,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 120 in The Indian Penal Code",
+        "f1": 0.3590664272890485,
+        "support": 257,
+        "threshold": 0.7
+      },
+      {
+        "label": "Section 313 in The Indian Penal Code",
+        "f1": 0.2640099626400996,
+        "support": 256,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 107 in The Indian Penal Code",
+        "f1": 0.5231607629427792,
+        "support": 220,
+        "threshold": 0.8
+      },
+      {
+        "label": "Section 186 in The Indian Penal Code",
+        "f1": 0.5364238410596026,
+        "support": 210,
+        "threshold": 0.9
+      },
+      {
+        "label": "Section 511 in The Indian Penal Code",
+        "f1": 0.5897435897435898,
+        "support": 230,
+        "threshold": 0.6
+      },
+      {
+        "label": "Section 156 in The Indian Penal Code",
+        "f1": 0.4091954022988506,
+        "support": 215,
+        "threshold": 0.8
+      }
+    ]
+  },
+  "artifact": "artifacts/tfidf_logreg/model.joblib",
+  "artifact_sha256": "7ace43f9a2f4e834662e0ae551562658e30eaf00a9f13cd9a86da265825afede"
+}

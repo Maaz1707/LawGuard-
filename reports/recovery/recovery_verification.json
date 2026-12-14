@@ -1,0 +1,9 @@
+{
+  "restoration": "reconstructed using original source/configuration, not a new model-selection experiment",
+  "raw_files_checksums_verified": 6,
+  "original_split_sha256_reproduced": "76885d96f6b7488cf41d21d8d25c9a52b247caed024da8fa7fece5cd736c3636",
+  "base_sha256": "7ace43f9a2f4e834662e0ae551562658e30eaf00a9f13cd9a86da265825afede",
+  "original_base_byte_identical": false,
+  "calibration_sha256": "9a8cd6e5fb2ccbfc0b91a0629d8bc8cdd335e69842aa47fe1e3bac2a3236ee3a",
+  "original_calibration_byte_identical": false
+}

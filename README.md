@@ -6,7 +6,37 @@ LawGuard is research decision-support software for supervised complaint analysis
 
 ![LawGuard landing page](reports/screenshots/landing-desktop.png)
 
-## Verified state
+## Recovery checkpoint
+
+The GitHub source was recovered from `83efc674f057118789b8bd9e31d8fe9dbbd08b46`.
+Original source files and historical results below are preserved. Reacquired official
+dataset files passed published checksum checks; the rebuilt split manifest matches
+the original SHA-256 exactly. Reconstructed Logistic Regression scored test Micro F1
+**0.723099**, Macro F1 **0.658587**. Its weights and calibration are **not byte-identical**
+to the original files. Recovery verification: **52 Python tests passed**, production
+build passed, and Chromium verified guest access, genuine inference and summary download.
+See [recovery evidence](reports/recovery/RECOVERY_STATUS.md).
+
+Later unpushed V2/Phase A–C changes remain unrecovered. This checkout must not be
+represented as the exact latest research freeze. Private records, model files,
+workbooks, databases and credentials remain excluded from Git. A clone alone
+therefore needs the owner's local artefact backup restored before inference works.
+Restore the `artifacts/` directory from the private working-project backup; restore
+the private data backup only if dataset/research workspaces are needed. Neither
+backup should be committed or published.
+
+After installation, restoring local assets and building the web application:
+
+```bash
+python scripts/start_local.py --check
+python scripts/start_local.py
+```
+
+The launcher starts the real API and website together with isolated guest sessions.
+Set a persistent `LAWGUARD_SECRET_KEY` for durable sessions. The generated default is
+temporary local-development configuration; this command is not a public deployment.
+
+## Historical verified state
 
 - 66,074 genuine LeSICiN source cases; 61,493 filtered and 60,213 leakage-controlled records.
 - Frozen splits: 38,772 train, 4,538 validation, 4,541 calibration and 12,362 test.
