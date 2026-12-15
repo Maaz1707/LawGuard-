@@ -1,0 +1,8 @@
+{
+  "checkpoint_backup_actually_restored": true,
+  "classifiers_verified": 4,
+  "genuine_encoder_used": true,
+  "encoder_source": "existing canonical public model cache; reproducible public dependency excluded from minimal backup",
+  "synthetic_engineering_fixture_only": true,
+  "public_model_revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78"
+}

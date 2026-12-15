@@ -1,0 +1,12 @@
+{
+  "kind": "synthetic full-token timing probe, not classification evaluation",
+  "records": 128,
+  "view_tokens": 240,
+  "encoding_seconds": 12.616,
+  "projected_43310_records_seconds": 4268.741875,
+  "gate_seconds": 2700,
+  "full_execution_attempted": false,
+  "runtime": "isolated ONNX Runtime 1.23.2",
+  "model_and_runtime_integrity_after_inference": true,
+  "decision": "Evaluate a separate 128-token identical-input protocol; preserve 240-token probe and full-text masked SGD baseline"
+}

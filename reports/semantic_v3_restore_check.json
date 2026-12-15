@@ -1,0 +1,16 @@
+{
+  "actual_backup_restore_succeeded": true,
+  "restored_sparse_classifiers_loaded": 3,
+  "restored_embedding_classifier_loaded": true,
+  "real_frozen_encoder_inference": true,
+  "prediction_shape": [
+    1,
+    50
+  ],
+  "fixture_type": "explicitly synthetic engineering smoke test; not legal effectiveness evaluation",
+  "backup_format": "base64-encoded checksummed tar parts",
+  "verified_files": 61,
+  "parts": 15,
+  "later_large_bundle_integrity_failed": true,
+  "do_not_use_large_bundle_as_verified_delivery": true
+}

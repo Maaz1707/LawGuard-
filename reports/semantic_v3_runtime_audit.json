@@ -1,0 +1,21 @@
+{
+  "original_onnxruntime": "1.32.0",
+  "native_import_segfault_reproduced": true,
+  "replacement_onnxruntime": "1.23.2",
+  "encoder_checksum_mismatch_observed": "4d5a86e1d7e27d55d770e12c2ce1f9b0bcd4d8eb9e832ee0754fbe217401b1a1",
+  "expected_encoder_sha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+  "cause": "not established",
+  "action": "Bad public encoder copy quarantined; reacquire pinned export and verify before/after inference. No failed embedding outputs used for classifier training.",
+  "production_model_calibration_split_integrity": "verified unchanged",
+  "installed_1_23_2_native_extension_RECORD_checksum_matches": false,
+  "cpu": "AMD EPYC 7763, AVX2 available",
+  "verified_redownload_encoder_sha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+  "next_action": "Validate a fresh wheel CRC/RECORD and repair only the corrupt optional runtime binary; no research files removed.",
+  "mitigation_verified": "Final pilot used isolated /tmp ONNX Runtime 1.23.2 and canonical 4-MiB-chunked ONNX bytes loaded into RAM. Pre/post-inference model checks passed. Full execution stopped for measured performance, not hardware.",
+  "later_storage_integrity_failures": {
+    "large_binary_bundle": "parts changed after successful verification",
+    "large_base64_bundle": "parts changed after successful verification and restore",
+    "cause": "not established",
+    "minimal_checkpoint_bundle": "smaller export excludes reproducible public encoder/runtime payloads; verified and actually restored"
+  }
+}

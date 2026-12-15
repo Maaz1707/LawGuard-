@@ -31,6 +31,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
 transformer = ["torch>=2.4", "transformers>=4.45", "accelerate>=1.0"]
+semantic = ["onnxruntime==1.23.2", "tokenizers>=0.20,<1"]
 
 [build-system]
 requires = ["setuptools>=75"]
