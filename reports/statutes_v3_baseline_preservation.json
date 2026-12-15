@@ -1,0 +1,14 @@
+{
+  "production_model": {
+    "sha256": "7ace43f9a2f4e834662e0ae551562658e30eaf00a9f13cd9a86da265825afede",
+    "unchanged": true
+  },
+  "calibration": {
+    "sha256": "9a8cd6e5fb2ccbfc0b91a0629d8bc8cdd335e69842aa47fe1e3bac2a3236ee3a",
+    "unchanged": true
+  },
+  "split_manifest": {
+    "sha256": "76885d96f6b7488cf41d21d8d25c9a52b247caed024da8fa7fece5cd736c3636",
+    "unchanged": true
+  }
+}

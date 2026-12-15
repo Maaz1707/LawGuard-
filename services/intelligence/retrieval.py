@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from services.intelligence.statutes import StatutoryCorpus, temporal_status
 from typing import Any
 
 import numpy as np
@@ -37,6 +38,11 @@ class StatutoryRetriever:
                     "source_reference": row["source_reference"], "source_rows": row["source_rows"],
                     "review_status": "official_text_unreviewed_correspondence",
                 })
+        self.corpus = StatutoryCorpus(Path(mapping_path).resolve().parents[1] / "statutes/derived/v3")
+        if self.corpus.records:
+            # Source text replaces title-only entries; independent BNS corpus has no ML dependency.
+            self.documents = [item for item in self.documents if (item["code"], item["section"]) not in self.corpus.records]
+            self.documents.extend(self.corpus.records.values())
         texts = [item["text"] for item in self.documents]
         tokens = [self._tokens(text) for text in texts]
         self.bm25 = BM25Okapi(tokens)
@@ -52,12 +58,21 @@ class StatutoryRetriever:
         return [token.casefold() for token in TOKEN_RE.findall(text)]
 
     def search(self, query: str, code: str | None = None, event_date: str | None = None, limit: int = 10) -> list[dict[str, Any]]:
+        if event_date:
+            from datetime import date
+            date.fromisoformat(event_date)
         clean_query = INJECTION_PATTERNS.sub("[UNTRUSTED_INSTRUCTION_REMOVED]", query)[:5000]
         bm25_scores = np.asarray(self.bm25.get_scores(self._tokens(clean_query)), dtype=float)
         semantic = cosine_similarity(self.vectorizer.transform([clean_query]), self.matrix).ravel()
         if bm25_scores.max(initial=0) > 0:
             bm25_scores = bm25_scores / bm25_scores.max()
         scores = 0.55 * bm25_scores + 0.45 * semantic
+        # Explicit section navigation is deterministic and does not change model ranking.
+        section_query = re.fullmatch(r"\s*(?:(IPC|BNS)\s*)?(?:section\s*)?(\d+[A-Za-z]*)\s*", query, re.I)
+        if section_query:
+            for i, item in enumerate(self.documents):
+                if item["section"].upper() == section_query[2].upper() and (not section_query[1] or item["code"] == section_query[1].upper()):
+                    scores[i] += 2.0
         candidates = []
         for index in np.argsort(scores)[::-1]:
             item = self.documents[int(index)]
@@ -65,7 +80,8 @@ class StatutoryRetriever:
                 continue
             if scores[index] <= 0:
                 continue
-            candidates.append({**item, "hybrid_score": float(scores[index]), "event_date_filter": event_date})
+            candidates.append({**item, "hybrid_score": float(scores[index]), "event_date_filter": event_date,
+                               "temporal": temporal_status(item, event_date), "retrieval_basis": "independent_statutory_search"})
             if len(candidates) >= limit:
                 break
         return candidates

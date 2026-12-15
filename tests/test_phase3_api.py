@@ -107,3 +107,34 @@ def test_guest_sessions_are_isolated_and_cannot_administer():
         assert client.get(f"/api/v3/cases/{case.json()['id']}", headers=b).status_code == 403
         assert client.get("/api/v3/admin/users", headers=a).status_code == 403
     app.dependency_overrides.clear(); engine.dispose()
+
+
+def test_complete_statutory_snapshot_api_is_grounded_and_separate_from_model():
+    import pytest
+    from services.intelligence.statutes import StatutoryCorpus
+    if not StatutoryCorpus().records:
+        pytest.skip('Local-only official corpus is not present in source-only CI')
+    client, engine = client_with_database()
+    with client:
+        token = client.post('/api/v3/auth/guest').json()['access_token']
+        headers = {'Authorization': 'Bearer '+token}
+        assert client.get('/api/v3/statutes/status').status_code == 401
+        status = client.get('/api/v3/statutes/status', headers=headers).json()
+        assert status['coverage']['BNS']['extracted_sections'] == 358
+        provision = client.get('/api/v3/statutes/BNS/106?event_date=2026-01-01', headers=headers)
+        assert provision.status_code == 200
+        assert 'UNRESOLVED' in provision.json()['temporal']['status']
+        assert provision.json()['qualified_approval'] is False
+        older = client.get('/api/v3/statutes/IPC/378?version=older', headers=headers)
+        assert older.status_code == 200 and 'uppolice.gov.in' in older.json()['source_reference']
+        assert client.get('/api/v3/retrieval/search?q=theft&event_date=2024-99-99', headers=headers).status_code == 422
+        retrieved = client.get('/api/v3/retrieval/search?q=BNS%20358&code=BNS', headers=headers).json()['items']
+        assert retrieved[0]['section'] == '358' and retrieved[0]['citation_verified']
+        case = client.post('/api/v3/cases', headers=headers, json={'title':'SYNTHETIC statute integration fixture','narrative':'A synthetic person allegedly threatened another person with harm. The event date is unknown.'}).json()
+        result = client.post(f"/api/v3/cases/{case['id']}/analyze", headers=headers).json()
+        assert result['model']['target_legal_code'] == 'IPC'
+        suggestions = result['independent_statutory_suggestions']
+        assert {s['code'] for s in suggestions} == {'IPC','BNS'}
+        assert all(s['citation_verified'] and not s['reading_assistance']['qualified_approval'] for s in suggestions)
+        assert result['legally_reviewed_bns_recommendations'] == []
+    app.dependency_overrides.clear(); engine.dispose()

@@ -6,6 +6,7 @@ from typing import Any
 
 import networkx as nx
 import pandas as pd
+from services.intelligence.statutes import StatutoryCorpus
 
 
 class LegalKnowledgeGraph:
@@ -15,6 +16,37 @@ class LegalKnowledgeGraph:
         self.mapping_path = Path(mapping_path)
         self.graph = nx.MultiDiGraph(kb_version="lawguard-kb-2026.12.03")
         self._ingest_mapping()
+        corpus = StatutoryCorpus(Path(mapping_path).resolve().parents[1] / "statutes/derived/v3")
+        if corpus.records:
+            self.graph.graph["kb_version"] = corpus.manifest["version"]
+            for record in corpus.records.values():
+                node_id = f"{record['code']}:{record['section']}"
+                self.graph.add_node(node_id, kind=f"{record['code']}Provision", section=record['section'], title=record['title'],
+                                    source_reference=record['source_reference'], text_status=record['text_status'],
+                                    version=record['version'], review_status='machine_extracted_unreviewed')
+                source_id = 'SOURCE:' + record['source_id']
+                self.graph.add_node(source_id, kind='SourceDocument', url=record['source_url'], sha256=record['source_sha256'])
+                self.graph.add_edge(node_id, source_id, key='full_text_source', kind='SUPPORTED_BY', source_reference=record['source_reference'], source_pages=record['source_pages'])
+                chapter = record.get('chapter')
+                if chapter:
+                    chapter_id = f"{record['code']}:CHAPTER:{chapter['identifier']}"
+                    self.graph.add_node(chapter_id, kind='StatutoryChapter', title=chapter['title'], source_reference=record['chapter_source_reference'])
+                    self.graph.add_edge(node_id, chapter_id, kind='IN_CHAPTER', source_reference=record['chapter_source_reference'])
+                for component in record['components']:
+                    if component['kind'] in {'definition', 'exception', 'exception_provision', 'explanation'}:
+                        component_id = f"{node_id}:{component['kind']}:{component['start']}"
+                        self.graph.add_node(component_id, kind='ExtractedStatutoryComponent', title=component['text'][:160],
+                                            component_kind=component['kind'], source_reference=record['source_reference'],
+                                            source_span={'start': component['start'], 'end': component['end']},
+                                            review_status='machine_extracted_unreviewed')
+                        self.graph.add_edge(node_id, component_id, kind='HAS_EXTRACTED_COMPONENT', source_reference=record['source_reference'])
+                for reference in record['cross_references']:
+                    for section in reference['targets']:
+                        target = f"{record['code']}:{section}"
+                        if (record['code'], section) in corpus.records:
+                            self.graph.add_edge(node_id, target, key=f"mention:{reference['start']}:{section}", kind='MENTIONS_SECTION_NUMBER',
+                                                source_reference=record['source_reference'], source_span=reference,
+                                                review_status='unreviewed: may refer to another Act or editorial note')
 
     def _ingest_mapping(self) -> None:
         frame = pd.read_csv(self.mapping_path, dtype=str).fillna("")

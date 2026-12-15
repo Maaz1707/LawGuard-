@@ -31,6 +31,7 @@ artifacts/*
 !artifacts/.gitkeep
 reports/figures/*.png
 knowledge/statutes/official/*
+knowledge/statutes/derived/
 
 # Local reviewer registry can contain identity/qualification information.
 configs/reviewer_registry.json

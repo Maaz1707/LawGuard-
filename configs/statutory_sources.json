@@ -1,0 +1,18 @@
+{
+  "schema_version": "3.0.0",
+  "sources": [
+    {"id":"ipc_aphc","file":"phasea/ipc_aphc.pdf","url":"https://aphc.gov.in/docs/6_20241130054513.pdf","role":"IPC primary historical consolidation; consolidation date not certified"},
+    {"id":"ipc_uppolice_older","file":"phasea/ipc_uppolice_older.pdf","url":"https://www.uppolice.gov.in/site/writereaddata/siteContent/acts/202202171237215667TheIndianPenalCode1860.pdf","role":"IPC secondary historical version"},
+    {"id":"bns_gazette","file":"phasea/bns_gazette.pdf","url":"https://www.ncrb.mha.gov.in/uploads/SankalanPortal/DownloadPDF/GazetteBNS2023.pdf","role":"BNS enacted Gazette text, 25 December 2023"},
+    {"id":"bns_compendium","file":"phasea/bns_compendium.pdf","url":"https://www.ncrb.mha.gov.in/uploads/SankalanPortal/DownloadPDF/BNS2023.pdf","role":"NCRB BNS arrangement and secondary text"},
+    {"id":"commencement","file":"phasea/commencement.pdf","url":"https://www.ncrb.mha.gov.in/uploads/SankalanPortal/DownloadPDF/GazetteNotificationOfBNS,BNSS,BSA.pdf","role":"S.O. 850(E), 23 February 2024; excludes BNS 106(2)"},
+    {"id":"correspondence","file":"SectionTableBNS.html","url":"https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html","role":"Official correspondence; not legal equivalence"},
+    {"id":"comparison","file":"COMPARISON_SUMMARY_BNS_to_IPC.pdf","url":"https://bprd.mha.gov.in/uploads/pdf/COMPARISON%20SUMMARY%20BNS%20to%20IPC%20.pdf","role":"Official comparison; not legal equivalence"}
+  ],
+  "alternative_endpoints_attempted": [
+    {"url":"https://www.indiacode.nic.in/bitstream/123456789/20062/1/a2023-45.pdf","result":"HTTP 503 during recovery upgrade; not used"},
+    {"url":"https://www.indiacode.nic.in/bitstream/123456789/15407/1/ipc1860.pdf","result":"HTTP 503 during recovery upgrade; not used"}
+  ],
+  "redistribution":"No blanket redistribution licence asserted. Official PDFs and derived full text remain local-only; source URLs and aggregate metadata may be committed.",
+  "legislative_status_limit":"No exhaustive subsequent amendment or judicial-effect audit certified. BNS 106(2) excluded by acquired commencement notification; subsequent commencement remains unverified."
+}

@@ -1,0 +1,21 @@
+{
+  "indexed_documents": 933,
+  "index_load_seconds": 1.2332721339998898,
+  "query_latency_ms": {
+    "median": 7.125775000076828,
+    "maximum": 48.647002999814504,
+    "samples": 5
+  },
+  "process_rss_bytes": 198004736,
+  "graph": {
+    "nodes": 1509,
+    "edges": 4376,
+    "correspondence_edges": 505,
+    "missing_provenance": 0,
+    "legally_validated_edges": 0,
+    "valid": true
+  },
+  "graph_nodes": 1509,
+  "graph_edges": 4376,
+  "note": "CPU engineering measurements, not retrieval or legal accuracy"
+}

@@ -1,0 +1,12 @@
+{
+  "frontend_proxy_health": {
+    "status": "ok",
+    "api_version": "3.0.0",
+    "database": "reachable",
+    "memory_rss_bytes": 364335104,
+    "cpu_percent": 0.0,
+    "model_loaded": true
+  },
+  "live_corpus_sha256": "88922b4953751410700ed800ac85b4c73de085b61ef815a0a746ffd898a49961",
+  "manifest_matches_live": true
+}

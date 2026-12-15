@@ -1,0 +1,83 @@
+{
+  "checked_at": "2026-12-15T05:13:50.430624+00:00",
+  "attempts": [
+    {
+      "url": "https://www.mha.gov.in/en/commoncontent/new-criminal-laws",
+      "resolved_url": "https://www.mha.gov.in/",
+      "status": "redirected_to_home_not_legal_status",
+      "sha256": "edf486e84a7c2e3505b9d59197a1065757f9c3ab91993be72f00c7581d59682f",
+      "relevant_links": [
+        {
+          "url": "https://www.mha.gov.in/index.php/acts-policies",
+          "title": "Acts, Rules and Notifications"
+        },
+        {
+          "url": "https://www.mha.gov.in/index.php/gazette-notifications",
+          "title": "Recruitment Rules"
+        },
+        {
+          "url": "https://www.mha.gov.in/files/whats_new_documents/NDMARegulationsDKAA_30102026.pdf",
+          "title": "Hosting of Draft NDMA Regulations under Section 76A of the Disaster Management Act, 2005 (as amended in 2025) for public consultation by 20.11.2026"
+        },
+        {
+          "url": "https://www.mha.gov.in/notifications",
+          "title": "Union Territories Division"
+        },
+        {
+          "url": "https://www.mha.gov.in/notifications",
+          "title": "Foreigners-I Division"
+        },
+        {
+          "url": "https://www.mha.gov.in/notifications",
+          "title": "Foreigners-I Division"
+        },
+        {
+          "url": "https://www.mha.gov.in/notifications",
+          "title": "Foreigners-I Division"
+        }
+      ]
+    },
+    {
+      "url": "https://www.indiacode.nic.in/handle/123456789/20062",
+      "status": "unavailable",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "url": "https://www.ncrb.gov.in/uploads/SankalanPortal/Index.html",
+      "status": "unavailable",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "url": "https://www.mha.gov.in/index.php/acts-policies",
+      "resolved_url": "https://www.mha.gov.in/index.php/acts-policies",
+      "status": "downloaded",
+      "sha256": "85ebbfcfc5bf73ca5fbb2fb0bd10c2f36329f796ed1b2ea94f9e1b0e7892e2da",
+      "relevant_links": [
+        {
+          "url": "https://www.mha.gov.in/acts-policies",
+          "title": "Acts, Rules and Notifications"
+        },
+        {
+          "url": "https://www.mha.gov.in/gazette-notifications",
+          "title": "Recruitment Rules"
+        },
+        {
+          "url": "https://www.mha.gov.in/acts-policies",
+          "title": "Acts, Rules and Notifications"
+        },
+        {
+          "url": "https://www.mha.gov.in/gazette-notifications",
+          "title": "Recruitment Rules"
+        },
+        {
+          "url": "https://www.mha.gov.in/notifications",
+          "title": "VISIT"
+        }
+      ]
+    }
+  ],
+  "verified_acquired_notification": "S.O. 850(E), 23 February 2024 excludes section 106(2) from 1 July 2024 commencement",
+  "later_106_2_status": "UNVERIFIED",
+  "amendment_completeness": "NOT_CERTIFIED",
+  "warning": "These bounded endpoint checks are not an exhaustive Gazette/amendment search. Do not infer current commencement from an unsuccessful search."
+}

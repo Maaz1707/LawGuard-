@@ -1,0 +1,174 @@
+{
+  "version": "lawguard-statutes-v3.0.0",
+  "generated_at": "2026-12-15T05:22:05.685315+00:00",
+  "sources": [
+    {
+      "id": "ipc_aphc",
+      "file": "phasea/ipc_aphc.pdf",
+      "url": "https://aphc.gov.in/docs/6_20241130054513.pdf",
+      "role": "IPC primary historical consolidation; consolidation date not certified",
+      "sha256": "ae8920ad726fbb6dfdec8d327c4bdda580ca175bcad1ef4212ca868fe4d1ea3a",
+      "bytes": 1104850,
+      "extractor": "poppler-layout",
+      "pdf_pages": 119
+    },
+    {
+      "id": "ipc_uppolice_older",
+      "file": "phasea/ipc_uppolice_older.pdf",
+      "url": "https://www.uppolice.gov.in/site/writereaddata/siteContent/acts/202202171237215667TheIndianPenalCode1860.pdf",
+      "role": "IPC secondary historical version",
+      "sha256": "39a9a403de2a50ff9424d6a874f6fcca209272d466addd35157e809e501e8d7f",
+      "bytes": 1013359,
+      "extractor": "poppler-layout",
+      "pdf_pages": 112
+    },
+    {
+      "id": "bns_gazette",
+      "file": "phasea/bns_gazette.pdf",
+      "url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/DownloadPDF/GazetteBNS2023.pdf",
+      "role": "BNS enacted Gazette text, 25 December 2023",
+      "sha256": "67c92f7869420685e6cdc29b1bdde19fff91312b10241b3ed3e1163c5399600b",
+      "bytes": 1382923,
+      "extractor": "poppler-layout",
+      "pdf_pages": 102,
+      "primary_section_extractor": "pypdf-default",
+      "extractor_note": "Poppler cache is auxiliary; section bodies use pypdf reading order to avoid layout margin-number loss"
+    },
+    {
+      "id": "bns_compendium",
+      "file": "phasea/bns_compendium.pdf",
+      "url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/DownloadPDF/BNS2023.pdf",
+      "role": "NCRB BNS arrangement and secondary text",
+      "sha256": "a83f12a93e32c9e0b39a85f75850a448dc4682b1b44b2d6bd680165bb9931549",
+      "bytes": 1723034,
+      "extractor": "poppler-layout",
+      "pdf_pages": 237
+    },
+    {
+      "id": "commencement",
+      "file": "phasea/commencement.pdf",
+      "url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/DownloadPDF/GazetteNotificationOfBNS,BNSS,BSA.pdf",
+      "role": "S.O. 850(E), 23 February 2024; excludes BNS 106(2)",
+      "sha256": "7c286449d2a1aa26a552ba82ac62c25ea36e53857ab0bb6072c32dba4a6f901f",
+      "bytes": 2292773,
+      "extractor": "poppler-layout",
+      "pdf_pages": 6
+    },
+    {
+      "id": "correspondence",
+      "file": "SectionTableBNS.html",
+      "url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "role": "Official correspondence; not legal equivalence",
+      "sha256": "16d042717a7163f8cffaa6011a59e810d01fe54e66278e63ca59133112c7c853",
+      "bytes": 1381697
+    },
+    {
+      "id": "comparison",
+      "file": "COMPARISON_SUMMARY_BNS_to_IPC.pdf",
+      "url": "https://bprd.mha.gov.in/uploads/pdf/COMPARISON%20SUMMARY%20BNS%20to%20IPC%20.pdf",
+      "role": "Official comparison; not legal equivalence",
+      "sha256": "3ad875b6162deb9d6a722244c537b1ffa72ee20e025f08a32d272f2612cf9a25",
+      "bytes": 716640,
+      "extractor": "poppler-layout",
+      "pdf_pages": 38
+    }
+  ],
+  "coverage": {
+    "IPC": {
+      "arrangement_identifiers": 575,
+      "extracted_sections": 575,
+      "missing_sections": [],
+      "arrangement_complete_spans": 575,
+      "partial_or_unverified_boundaries": 0,
+      "subsection_identifiers": 67,
+      "chapter_classified_sections": 575,
+      "component_counts": {
+        "subsection": 70,
+        "clause": 332,
+        "exception": 64,
+        "explanation": 122,
+        "illustration": 104,
+        "definition": 46,
+        "punishment": 647,
+        "condition": 1339,
+        "amendment_note": 512,
+        "exception_provision": 31
+      },
+      "omitted_or_repealed": [
+        "13",
+        "15",
+        "16",
+        "56",
+        "58",
+        "59",
+        "61",
+        "62",
+        "138A",
+        "161",
+        "162",
+        "163",
+        "164",
+        "165",
+        "165A",
+        "216B",
+        "226",
+        "478",
+        "480",
+        "490",
+        "492"
+      ],
+      "cross_reference_mentions": 260,
+      "duplicate_ids": 0
+    },
+    "BNS": {
+      "arrangement_identifiers": 358,
+      "extracted_sections": 358,
+      "missing_sections": [],
+      "arrangement_complete_spans": 358,
+      "partial_or_unverified_boundaries": 0,
+      "subsection_identifiers": 312,
+      "chapter_classified_sections": 358,
+      "component_counts": {
+        "subsection": 313,
+        "clause": 495,
+        "exception": 62,
+        "explanation": 118,
+        "illustration": 100,
+        "definition": 56,
+        "punishment": 587,
+        "condition": 1180,
+        "amendment_note": 0,
+        "exception_provision": 31
+      },
+      "omitted_or_repealed": [],
+      "cross_reference_mentions": 117,
+      "duplicate_ids": 0
+    }
+  },
+  "mapping": {
+    "preserved_candidate_pairs": 505,
+    "pairs_with_both_texts": 505,
+    "unresolved_pairs": [],
+    "one_sided_source_rows": 42,
+    "qualified_approvals": 0
+  },
+  "secondary_historical_version": {
+    "code": "IPC",
+    "sections": 567,
+    "missing_sections": [],
+    "source_id": "ipc_uppolice_older",
+    "sha256": "8ba699af69cbd5532dfb57aaee0ef24a2b9020af1ad13159dfcbdf99f92937d1"
+  },
+  "corpus_sha256": "88922b4953751410700ed800ac85b4c73de085b61ef815a0a746ffd898a49961",
+  "redistribution": "No blanket redistribution licence asserted. Official PDFs and derived full text remain local-only; source URLs and aggregate metadata may be committed.",
+  "legislative_status_limit": "No exhaustive subsequent amendment or judicial-effect audit certified. BNS 106(2) excluded by acquired commencement notification; subsequent commencement remains unverified.",
+  "source_arrangement_coverage_is_not_legal_completeness": true,
+  "full_semantic_decomposition": "not_certified; components are source-linked machine-extracted spans",
+  "bns_106_2": {
+    "status": "EXCLUDED_BY_ACQUIRED_NOTIFICATION_LATER_STATUS_UNVERIFIED",
+    "notification": "S.O. 850(E), 23 February 2024",
+    "source": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/DownloadPDF/GazetteNotificationOfBNS,BNSS,BSA.pdf#page=2",
+    "effective_date": null
+  },
+  "storage_bytes": 13892410
+}

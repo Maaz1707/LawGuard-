@@ -19,6 +19,7 @@ jobs:
           tests/test_phase3_intelligence.py
           tests/test_preprocessing.py
           tests/test_schemas.py
+          tests/test_statutory_corpus.py
       - uses: actions/setup-node@v4
         with: { node-version: "22", cache: npm, cache-dependency-path: apps/web-next/package-lock.json }
       - run: npm ci && npm run build

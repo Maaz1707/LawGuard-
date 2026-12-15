@@ -48,6 +48,24 @@ temporary local-development configuration; this command is not a public deployme
 
 These metrics measure IPC classification/reliability, not BNS applicability or legal correctness.
 
+## LawGuard 3.0 legal knowledge snapshots
+
+Independent IPC/BNS source retrieval now supports 575 IPC and all 358 enacted BNS
+section entries from acquired official snapshots, with source pages/hashes and a
+separate older IPC version. These counts are reference coverage, **not trained
+classification coverage or qualified legal approval**. Later amendments, judicial
+effects and BNS 106(2) commencement remain unverified. See
+[implementation evidence and limits](LAWGUARD_V3_PROGRESS.md).
+
+```bash
+python scripts/build_statutory_corpus.py --download
+python scripts/export_statutory_artifacts.py
+```
+
+Alternatively restore the owner’s separately exported statutory archive into the
+repository root. Full statutory source copies stay out of Git; a source-only
+checkout retains its correspondence-title fallback until the local corpus is built.
+
 ## Architecture and technology
 
 The monorepo contains a Next.js/React/TypeScript/Tailwind web application, a versioned FastAPI API, SQLAlchemy persistence with PostgreSQL migration and SQLite local mode, scikit-learn/PyTorch model interfaces, a NetworkX provenance graph, BM25 + TF–IDF retrieval, explicit statutory rules, and Docker/Compose infrastructure. See [ARCHITECTURE.md](ARCHITECTURE.md) and [technical diagrams](docs/TECHNICAL_DIAGRAMS.md).

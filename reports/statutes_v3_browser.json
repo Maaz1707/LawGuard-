@@ -1,0 +1,30 @@
+{
+  "guest_access": true,
+  "bns_independent_search": true,
+  "source_text_expansion": true,
+  "temporal_warning": true,
+  "historical_snapshot": true,
+  "model_and_independent_results_separate": true,
+  "summary_download": true,
+  "inference_ui_ms": 1449,
+  "viewports": [
+    {
+      "viewport": 320,
+      "document": 320
+    },
+    {
+      "viewport": 390,
+      "document": 390
+    },
+    {
+      "viewport": 768,
+      "document": 768
+    },
+    {
+      "viewport": 1366,
+      "document": 1366
+    }
+  ],
+  "page_errors": [],
+  "failed_requests": []
+}

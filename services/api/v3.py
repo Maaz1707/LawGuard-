@@ -8,7 +8,7 @@ import os
 import re
 import shutil
 import uuid
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 
@@ -41,6 +41,7 @@ from services.intelligence.language import identify_language
 from services.intelligence.reasoning import evaluate_rule, validate_rule
 from services.intelligence.retrieval import StatutoryRetriever
 from services.intelligence.temporal import assess_temporal_application
+from services.intelligence.statutes import assess_reading
 from services.intelligence.uncertainty import decide
 
 
@@ -279,6 +280,9 @@ async def analyze_case(case_id: str, request: Request, user: User = Depends(curr
     temporal = assess_temporal_application(event_dates, case.filing_date)
     event_date_filter = case.event_date.isoformat() if case.event_date else None
     retrieved = retriever.search(case.narrative_redacted, event_date=event_date_filter, limit=5)
+    independent = [*retriever.search(case.narrative_redacted, code="IPC", event_date=event_date_filter, limit=5),
+                   *retriever.search(case.narrative_redacted, code="BNS", event_date=event_date_filter, limit=5)]
+    independent_readings = [assess_reading(item, case.narrative_redacted, event_date_filter) for item in independent]
     # Always ground displayed model predictions in their exact indexed statutory entry.
     # Semantic retrieval remains useful context but must not displace the predicted provision itself.
     exact_predictions = []
@@ -291,6 +295,12 @@ async def analyze_case(case_id: str, request: Request, user: User = Depends(curr
     retrieved = [item for item in [*exact_predictions, *retrieved] if not (item["document_id"] in seen_documents or seen_documents.add(item["document_id"]))][:10]
     gaps = [{"key": key, "temporal": key == "event_date", "uncertainty": 1.0} for key in extracted["missing_information"]]
     gaps.extend({"key": f"contradiction:{index}", "question": "Can the differing accounts be clarified without assuming which is correct?", "contradiction": True, "uncertainty": 1.0} for index, _ in enumerate(contradictions))
+    seen_hints = set()
+    for reading in independent_readings:
+        for hint in reading["reading_hints"]:
+            if hint["status"] == "UNKNOWN" and hint["key"] not in seen_hints:
+                gaps.append({"key": "statutory_hint:" + hint["key"], "question": hint["question"], "uncertainty": .5})
+                seen_hints.add(hint["key"])
     questions = rank_questions(gaps)
     decision = decide(
         base_result["ipc_model_predictions"], extracted["missing_information"], base_result["candidate_bns_mappings"],
@@ -303,6 +313,11 @@ async def analyze_case(case_id: str, request: Request, user: User = Depends(curr
         ],
         "clarification_questions": questions, "uncertainty_decision": decision, "language_assessment": language,
         "graph_version": graph.graph.graph["kb_version"],
+        "independent_statutory_suggestions": [
+            {**item, "citation_verified": retriever.verify_citation(item["document_id"], item["source_reference"]),
+             "reading_assistance": reading, "legal_status": "unreviewed reference candidate, not a model prediction or legal recommendation"}
+            for item, reading in zip(independent, independent_readings)
+        ],
     }
     analysis = Analysis(case_id=case.id, model_id=base_result["model"]["model_id"], knowledge_version=graph.graph.graph["kb_version"], result=result, decision=decision["decision"])
     case.status = "clarification" if questions else "analysed"
@@ -374,9 +389,37 @@ def knowledge_integrity(user: User = Depends(current_user)):
 
 
 @router.get("/retrieval/search")
-def retrieval_search(q: str = Query(min_length=1, max_length=5000), code: str | None = Query(None, pattern="^(IPC|BNS)$"), event_date: str | None = None, limit: int = Query(10, ge=1, le=50), user: User = Depends(current_user)):
-    _, retriever, _, _ = intelligence_services(); items = retriever.search(q, code, event_date, limit)
+def retrieval_search(q: str = Query(min_length=1, max_length=5000), code: str | None = Query(None, pattern="^(IPC|BNS)$"), event_date: date | None = None, limit: int = Query(10, ge=1, le=50), user: User = Depends(current_user)):
+    _, retriever, _, _ = intelligence_services(); items = retriever.search(q, code, event_date.isoformat() if event_date else None, limit)
     return {"items": [{**item, "explanation": retriever.deterministic_explanation(item), "citation_verified": retriever.verify_citation(item["document_id"], item["source_reference"])} for item in items]}
+
+
+@router.get("/statutes/status")
+def statutory_status(user: User = Depends(current_user)):
+    return intelligence_services()[1].corpus.status()
+
+
+@router.get("/statutes/{code}/{section}")
+def statutory_section(code: str, section: str, event_date: date | None = None, version: str | None = None, user: User = Depends(current_user)):
+    from services.intelligence.statutes import temporal_status
+    corpus = intelligence_services()[1].corpus
+    if code not in {"IPC", "BNS"} or not re.fullmatch(r"\d+[A-Z]*", section):
+        raise HTTPException(status_code=422, detail="Use IPC or BNS and a section identifier such as 106 or 376AB")
+    item = corpus.get(code, section)
+    if version == "older" and code == "IPC":
+        path = corpus.path / "ipc_older_statutes.jsonl"
+        if path.exists():
+            raw = path.read_bytes()
+            expected = corpus.manifest.get("secondary_historical_version", {}).get("sha256")
+            if hashlib.sha256(raw).hexdigest() != expected:
+                raise HTTPException(status_code=503, detail="Historical snapshot integrity check failed")
+            item = next((json.loads(line) for line in raw.splitlines() if json.loads(line)["section"] == section), None)
+    elif version not in {None, "primary"}:
+        raise HTTPException(status_code=422, detail="Supported snapshot versions: primary; older for IPC")
+    if not item:
+        raise HTTPException(status_code=404, detail="Section text unavailable in the selected official snapshot")
+    return {**item, "temporal": temporal_status(item, event_date.isoformat() if event_date else None),
+            "legal_applicability": "NOT_DETERMINED", "qualified_approval": False}
 
 
 @router.post("/rules", status_code=201)
